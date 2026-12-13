@@ -1,0 +1,162 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\title{Neural Rover: Image-Quality-Aware Face Identification and Lease-Based Teleoperation on a Local Network}
+\author{\IEEEauthorblockN{Jubayed Ahmed Sahel\IEEEauthorrefmark{1}, Fahad Hossain\IEEEauthorrefmark{2}}
+\IEEEauthorblockA{Department of Electrical and Computer Engineering\\North South University, Dhaka, Bangladesh\\
+\IEEEauthorrefmark{1}First author; \IEEEauthorrefmark{2}Second author}}
+\begin{document}
+\maketitle
+\begin{center}\small\textbf{Research manuscript draft: preliminary evidence; not ready for submission.}\end{center}
+\begin{abstract}
+Combining network video, face identification, and remote robot control introduces distinct failure modes: poor images can produce unreliable identity decisions, stale video can misrepresent the current scene, and delayed input can prolong motion. This paper describes Neural Rover, a local-network prototype combining a stationary Tapo C212 camera, laptop-based face identification, optional notifications, and manual ESP32 rover control. Image-quality rejection, ambiguity thresholds, and temporal confirmation govern identity display, while movement leases and an embedded timeout govern control. An offline evaluation passed 57 regression tests and measured median software STOP receipt of 430.385 ms after movement input ceased in 30 localhost trials. Eight public-image conditions, each repeated 24 times, exercised actual CPU model inference without measuring held-out accuracy. Scripted temporal probes suppressed isolated false labels but confirmed persistent false labels, identifying a limitation of repeated-observation gating. Archived camera checks provide additional short operational observations. Controlled ablations, multi-session participant data, and physical stopping measurements remain necessary to establish field effectiveness.
+\end{abstract}
+\begin{IEEEkeywords}
+face identification, image quality, teleoperation, ESP32, local inference, temporal confirmation
+\end{IEEEkeywords}
+
+\section{Introduction}
+An operator using network video and a manually controlled rover must distinguish visual evidence, identity decisions, and current control authority. A connected stream does not ensure that a face is identifiable, and a recognized face does not establish that a rover will stop after a control failure. These properties require separate measurements.
+
+Wireless robot control with face recognition predates this work. Papcun et al. demonstrated mobile-device teleoperation and off-board face recognition for a Khepera robot \cite{khepera}. An IoT surveillance robot incorporating face recognition and remote monitoring has also been reported \cite{surveillance}. Consequently, integrating a camera, a recognition model, a rover, and notifications is not by itself a defensible novelty claim.
+
+The proposed research question is narrower: \emph{How do image-quality rejection, identity ambiguity rejection, and temporal confirmation affect event-level identification errors, decision availability, and confirmation delay when control and perception operate independently?} A second question concerns movement expiry during control faults under simultaneous perception load. The present implementation enables these questions to be tested, but the available checks do not yet answer them.
+
+This draft documents the implemented architecture and policy, reports limited archived observations, and defines the controlled evaluation required to establish an engineering contribution. It introduces no new face embedding architecture, image sensor, semiconductor process, or autonomous navigation method.
+
+\section{Related Work and Research Position}
+ArcFace learns discriminative face embeddings through an additive angular margin objective \cite{arcface}. Neural Rover uses pretrained embeddings rather than retraining that objective. YuNet provides the face detector used by the application \cite{yunet}. The InsightFace model collection supplies the recognizer checkpoint \cite{insightface}. Model provenance and permitted uses must accompany any released package.
+
+Papcun et al. combine wireless teleoperation with face recognition on a mobile device \cite{khepera}. The surveillance platform in \cite{surveillance} combines remote operation with an alternative recognition method. These systems establish substantial overlap in application scope. A contribution here would need to come from an evaluated operating policy and reproducible fault characterization, rather than a claim to first combine these components. An expanded review of recent open-set video identification and robot teleoperation reliability is required before finalizing novelty.
+
+\section{System Architecture}
+\subsection{Present experimental configuration}
+A stationary Tapo C212 supplies RTSP video to a Windows laptop. The laptop performs detection, alignment, embedding, identification, and optional notification processing. A separate WebSocket connection carries manual directional commands to the ESP32 motor controller. An optional paired phone interface relays authorized commands through the laptop. The recognition camera is not mounted on the rover in this configuration. Therefore, this setup demonstrates coordinated stationary-camera monitoring and rover teleoperation, not recognition from a moving robot viewpoint.
+
+The historical rover platform uses four geared DC motors, two L298N drivers, a main ESP32, an ESP32-CAM, two pan--tilt servos, and an LM2596 regulator. The historical ESP32-CAM stream must not be conflated with the present Tapo recognition pipeline. The battery powers the motor rail and a regulated logic rail. Board-level implementation is based on standard ESP32 peripherals \cite{esp32}.
+
+\subsection{Perception and control separation}
+Capture uses freshness checks and stream-generation identifiers so that expired or previous-connection results can be discarded. Identity information is not a motion command. Camera loss does not automatically disable manual driving while valid control input continues. This choice preserves command availability but also permits motion without a fresh view; its operational implications must be measured and disclosed. Control loss, expired movement input, explicit stop, or session expiry instead requests a stopped state.
+
+Telegram notifications are optional and depend on Internet access. Recognition inference and local control do not require an Internet inference service after models are installed. This is local processing, not a claim that the complete system is offline: the camera's configured services and optional messaging must be described separately.
+
+\section{Implemented Decision Policies}
+\subsection{Quality and identification}
+Five landmarks align each accepted face to a $112\times112$ crop. The recognizer produces a normalized 512-dimensional embedding $z$. With normalized templates $g_{jk}$ for identity $j$, the implemented score is
+\begin{equation}
+ s_j(z)=\max_k z^\mathsf{T}g_{jk}.
+\end{equation}
+For best and second-best identity scores $s_{(1)}$ and $s_{(2)}$, a candidate is accepted when
+\begin{equation}
+ s_{(1)}\geq\tau,\qquad s_{(1)}-s_{(2)}\geq\delta.
+\end{equation}
+The second condition is applied only when at least two identities are enrolled. Balanced mode sets $(\tau,\delta)=(0.40,0.06)$ and Strict mode sets $(0.50,0.10)$. These are prototype settings, not calibrated guarantees or probabilities. The one-profile preliminary check cannot test between-identity ambiguity rejection.
+
+Quality screening checks landmark visibility and face size. Live recognition requires a minimum face dimension of 50 pixels, compared with 70 pixels for enrollment. An inner face region is resized to $80\times80$ pixels for grayscale quality measures. Mean intensity outside $[35,225]$, standard deviation below 12, or Laplacian variance below 20 rejects a live crop; the enrollment variance threshold is 35. These heuristic values are implementation details that require sensitivity analysis. They do not define sensor-independent physical illumination limits.
+
+\subsection{Temporal confirmation}
+A candidate is displayed as confirmed only after at least three consecutive qualifying observations spanning at least 0.25 s. Spatial association requires bounding-box intersection-over-union of at least 0.3 and a gap no greater than 1.2 s. Ambiguous associations restart confirmation; unknown or rejected observations do not preserve a confirmed name. This conservative rule may reduce transient labels while increasing delay and rejected encounters. Its benefit remains a hypothesis pending ablation.
+
+The notification component adds repeated-observation gating and a default 60-s per-identity cooldown. Consequently, confirmed-label latency and notification latency are different endpoints and must be measured independently.
+
+\subsection{Motion expiry}
+The laptop controller renews a 0.4-s movement lease from held user input. It checks control state in a worker loop and transmits movement commands periodically. Firmware has a 1300-ms command timeout and a 40-ms reversal dead time. The phone relay additionally checks ordered inputs, ownership, and stop epochs. These are software constants, not measured physical stopping times. Communication delays, scheduling, driver behavior, inertia, and surface conditions determine observed motion cessation. No certified safety or collision-avoidance claim is made.
+
+\section{Available Preliminary Evidence}
+\subsection{Archived live-camera checks}
+The following observations come from archived diagnostic records dated 22 November 2026, rather than experiments performed for this manuscript. Conditions such as illuminance, exact camera distance, host load, and the full machine specification were not controlled in those records.
+
+\begin{table}[t]
+\centering\caption{Archived short camera checks, before current-gallery enrollment. Rates are estimator outputs, not recognition throughput.}\label{tab:camera}
+\begin{tabular}{lrr}
+\toprule
+Metric & Stream2 & Stream1\\
+\midrule
+Resolution (pixels) & $640\times360$ & $1920\times1080$\\
+Elapsed check (s) & 20.50 & 20.51\\
+Observed frames & 265 & 446\\
+Estimated capture rate (frames/s) & 15.02 & 25.77\\
+Sampled analyses & 59 & 62\\
+Median analysis time (ms) & 11.08 & 23.08\\
+95th-percentile analysis time (ms) & 56.83 & 139.59\\
+Observed reconnects & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:camera} summarizes sequential camera checks with no current profiles. The capture-rate estimator uses capture sequence differences and active elapsed capture time, so it should not be recomputed as observed frames divided by total diagnostic duration. Analysis time describes the diagnostic's sampled processing calls and is not sensor-exposure-to-display latency. Zero reconnects in approximately 20 s does not establish sustained reliability. The sequential uncontrolled checks do not isolate a causal resolution effect.
+
+A later 15.5-s check with one current profile observed 322 frames and 45 sampled analyses. Every sampled analysis contained a known candidate; one additional face detection received quality guidance. This is a same-participant, same-session operational observation after enrollment, not 100\% identification accuracy, 45 independent trials, or evidence of generalization. Its recorded median analysis time was 30.28 ms and its 95th percentile was 135.71 ms.
+
+The verification notes report 52 automated tests after phone-remote changes, covering software policies and simulated/local-host interactions. That historical count is not a fresh test run and does not establish physical motor stopping, field recognition accuracy, or delivery of real Telegram alerts. Physical stopping and sustained full-system deployment remain unverified by these records.
+
+\subsection{New offline experiments on 6 December 2026}
+The project environment (Python 3.12.10, OpenCV 4.11.0, NumPy 1.26.4, Windows 11, CPU inference with 12 OpenCV threads) ran 57 automated tests with zero failures, errors, or skips. Tests cover recognition state, enrollment rejection, camera freshness and reconnection, mock notification delivery, package exclusions, phone pairing, control ownership, delayed-input rejection, and local WebSocket interactions. No real rover or camera was contacted, no private gallery was loaded by the experiment runner, and no real messages were sent. The initial attempt in the workspace's separate Python environment failed to import websocket-client in four test modules; the successful result uses the existing project environment, with no package replacement.
+
+Thirty repeated movement-lease trials used the actual Python controller and a timestamped localhost WebSocket receiver emulating the ESP32 command endpoint. Each trial issued Forward once without renewing held input. Time was measured from that call to the first STOP received by the simulator. The median was 430.385 ms, the 95th percentile 435.560 ms, and the maximum 438.256 ms. Thirty explicit-stop trials measured from the stop call to receiver arrival: median 0.108 ms, 95th percentile 0.134 ms, maximum 0.204 ms. These small local explicit-stop values exclude browser input, radio transport, firmware execution and motor dynamics. They are not predictions for a Wi-Fi rover.
+
+One missing-pong trial detected control disconnection 2401.760 ms after disabling simulated pong responses and subsequently rejected new movement. Its clock origin includes waiting for the next scheduled ping. This single fault trial characterizes one functional observation, not a reliable latency distribution or a measured network-loss stopping bound.
+
+The real YuNet and ArcFace checkpoints were hash-verified and evaluated using existing public OpenCV sample fixtures. One original fixture supplied its own enrollment template. Eight conditions were probed 24 times each, after one warm-up call per condition: unchanged, intensity multiplied by 0.2, intensity multiplied by 1.6 with clipping, Gaussian blur with sigma 5, half resolution, 90-degree rotation, empty image, and a different unenrolled public fixture. The unchanged, brightened, resized and rotated images produced a known label in all repeated calls; darkness and blur produced quality rejection; the empty image yielded no detections; the unenrolled fixture yielded Unknown in all calls. These are 192 dependent processing calls over two source identities, not 192 independent identification attempts.
+
+Median analysis time for the unchanged $512\times512$ image was 39.787 ms (95th percentile 109.989 ms); for its $256\times256$ resize, 19.333 ms (95th percentile 35.775 ms). The 90-degree case had median 66.891 ms and the empty case 90.474 ms, reflecting, among other factors, orientation scanning. The calls include detection, quality checking and any applicable embedding, not capture or stable-confirmation delay. Cases were sequential, host load was uncontrolled, and images differ in detector workload; these observations do not isolate a causal resolution-speed effect. Warm-up resets and orientation-state handling are recorded in the runner.
+
+Six scripted candidate-label sequences exercised temporal confirmation at 150-ms observation spacing. A stable known candidate first confirmed at 0.30 s. An isolated false candidate and alternating identities did not confirm. Unknown or quality-rejected observations reset evidence, delaying confirmation until 0.75 s in the tested sequences. Crucially, a persistent wrong candidate also confirmed at 0.30 s. Temporal consistency filters transient labels but cannot independently establish identity correctness. These probes supply mechanism evidence rather than an accuracy improvement claim.
+
+Raw timings, aggregate outcomes, fixture and model hashes, environment information and the full regression log are retained with the reproducible offline runner. CPU timings describe one machine and one run; device-level measurements and held-out encounters remain outside this evidence.
+
+\section{Required Controlled Evaluation}
+\subsection{Participants and data separation}
+Obtain institutional guidance on human-participant review before recruitment. A feasible pilot target is 20 consenting adults: 10 enrolled identities and 10 never enrolled. This target is a practical starting point, not a statistical power calculation or sufficient evidence for a very low false-identification rate. Expand enrollment or repeated sessions according to uncertainty and observed failure frequency.
+
+Use separate enrollment, validation, and final-test sessions, ideally on different days. Tune thresholds only on validation data; lock all settings before final testing. Reserve additional unenrolled validation participants so final unknown identities do not influence tuning. Never distribute adjacent frames from the same encounter across development and test partitions. Maintain pseudonymous event IDs; retain face images or embeddings only under an explicit consent, access, retention, and deletion plan.
+
+\subsection{Image acquisition experiment}
+For each enrolled and unknown test participant, record both stream modes under three measured illumination bands and three distances, for example 1, 2, and 3 m where faces remain visible. Record actual lux, exposure configuration if accessible, face width in pixels, camera height, and approximate yaw. Counterbalance stream order and repeat independent entry--exit encounters. Start with frontal encounters; add yaw, walking, and two-person crossing as separate stress tests rather than hiding them in a pooled result.
+
+Control illumination within the same band across repeated streams. Keep participant position and scene fixed when estimating a resolution effect. Report failures to detect and quality rejection, rather than dropping them. If only the stationary-camera design is tested, retain that scope throughout the paper.
+
+\subsection{Policy ablation}
+Replay the same held-out encounters through: (A) similarity threshold alone; (B) threshold plus quality rejection; (C) quality and ambiguity rejection; and (D) the full policy including temporal confirmation. Use identical embeddings, enrollment templates, and base thresholds for the primary ablation. A separate validation-only calibration may compare methods at a matched false-identification operating point. Do not adjust thresholds using final-test labels. Report the number of templates per identity because maximum-over-template scoring depends on gallery size.
+
+Define an encounter as one person's annotated visible presence, with a documented separation interval between visits. The denominator must include encounters rejected for poor quality. Report unknown-encounter false identification, enrolled-encounter wrong identification, correct identification, no-decision rate, quality-rejection rate, and time to first stable correct label. Distinguish a no-decision outcome from an incorrect identity. Report processing throughput, dropped frames, and latency percentiles separately.
+
+For $N_U$ unknown encounters, define
+\begin{equation}
+ \mathrm{FIR}_U=\frac{N_{\text{unknown encounters with an assigned identity}}}{N_U}.
+\end{equation}
+For $N_K$ enrolled encounters, report both correct and wrong identity proportions over $N_K$, together with the remaining no-decision proportion. Plot correct-identification rate and false-identification rate against decision coverage. Compute uncertainty with resampling at participant/session level; adjacent frames must not be treated as independent observations. If zero independent errors occur, explain the approximate rule-of-three upper bound $3/N$ and its independence assumption rather than reporting a proven zero error probability.
+
+\subsection{Control and end-to-end tests}
+Measure the physical interval from input release or an injected communication failure to cessation of wheel motion. Use a synchronized GPIO or instrumented timing signal and video, encoder, or current measurement; the current build has no wheel encoders. First use wheels raised, then controlled low-speed floor trials with a reachable stop and a clear test area. Distinguish electrical command expiry from mechanical stopping time and distance.
+
+Repeat at least 30 trials per condition: normal release, UI focus loss, phone-session expiry, control-network interruption, laptop process termination, and delayed/reordered command injection. This is a proposed minimum pilot count, not completed evidence. Compare control-only load with simultaneous recognition and notifications. Record median, 95th percentile, maximum, missed stops, supply voltage, and speed. Test camera-only failure separately: the current intended policy permits renewed manual motion despite missing video. Explicitly assess whether a deployment needs an operator acknowledgement or a different policy before claiming suitability.
+
+For notifications, instrument candidate, stable-confirmation, enqueue, API-response, and phone-receipt times separately. Test cooldown, failed delivery, and recovery using consenting recipients. API acceptance alone does not establish phone receipt. Conduct repeated 30-min full-system runs on the actual demonstration network, recording reconnects, stale results, processor load, memory, and CPU specifications. Report packet or bandwidth measurements only if instrumented. If energy claims are added, measure the rover, camera, and laptop separately; battery rating alone is insufficient.
+
+\section{Limitations and Publication Readiness}
+The system lacks liveness detection, autonomous navigation, obstacle avoidance, and demonstrated biometric robustness across population groups. A photograph or screen replay may spoof the recognizer. Face-quality gates may reject some users or conditions disproportionately, so rejection counts must be visible in analysis. Local templates remain sensitive data, and local execution does not establish encryption, access-control security, or freedom from camera-cloud traffic.
+
+The present records cannot establish that the full policy improves accuracy, that the system is energy efficient, or that movement expiry has a measured physical bound. A stronger paper would demonstrate a reproducible reduction in false identification at an explicitly reported availability and delay cost, while documenting motion behavior under perception load. If the ablation shows no improvement, that outcome must be reported and the contribution reconsidered.
+
+A conference systems paper is a plausible target after controlled evaluation. Venue choice, page limits, current calls, indexing, and publication fees must be checked against official sources when selecting a submission. This draft is not a claim of acceptance eligibility. A journal submission would ordinarily require a broader comparative study and stronger external validity than the current pilot evidence.
+
+\section{Conclusion}
+Neural Rover implements image-quality-aware local identification alongside independently renewed manual rover control. The available evidence demonstrates short camera and software operation, while leaving identification generalization and physical stopping performance unresolved. The proposed evaluation tests whether conservative identification policies provide a useful trade-off between erroneous labels, decision availability, and delay. Completing that evaluation is necessary before replacing this draft's provisional conclusions with publication claims.
+
+\section*{Author Review Notes}
+The requested order is Jubayed Ahmed Sahel first and Fahad Hossain second; spelling, affiliation, emails, and contribution statements require author confirmation. Historical CSE499A documents also name Pujon Chakraborty and Anonna Rahman Spondon. Review their actual contributions and applicable authorship criteria before deciding the new paper's complete author list; prior contributors must not be silently omitted. Dr. K. M. A. Salam is the project supervisor. Coauthorship and any acknowledgement require discussion of contributions and consent; he has not been added automatically.
+
+Before submission: replace preliminary observations with controlled results, add an architecture figure matching the stationary-camera setup, complete the recent-literature comparison, attach pseudonymous event-level data and evaluation scripts where consent permits, document exact software and model hashes, review model licenses, finalize institutional review and author contributions, and remove these drafting notes only after their issues are resolved.
+
+\begin{thebibliography}{9}
+\bibitem{arcface} J. Deng, J. Guo, N. Xue, and S. Zafeiriou, ``ArcFace: Additive angular margin loss for deep face recognition,'' in \emph{Proc. IEEE/CVF CVPR}, 2019, pp. 4690--4699. \url{https://arxiv.org/abs/1801.07698}.
+\bibitem{yunet} OpenCV, ``YuNet face detection model,'' OpenCV Zoo. \url{https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet}.
+\bibitem{insightface} InsightFace, ``Model zoo.'' \url{https://github.com/deepinsight/insightface/tree/master/model_zoo}.
+\bibitem{khepera} P. Papcun, I. Zolotova, and K. Tafsi, ``Control and teleoperation of robot Khepera via Android mobile device through Bluetooth and WiFi,'' \emph{IFAC-PapersOnLine}, vol. 49, no. 25, pp. 188--193, 2016, doi: 10.1016/j.ifacol.2016.12.032.
+\bibitem{surveillance} S. Ben Chaabane, R. Harrabi, A. Bushnag, and H. Seddik, ``Development of surveillance robots based on face recognition using high-order statistical features and evidence theory,'' \emph{Journal of Imaging}, vol. 12, no. 3, art. 107, 2026, doi: 10.3390/jimaging12030107.
+\bibitem{esp32} Espressif Systems, ``ESP32 series datasheet.'' \url{https://documentation.espressif.com/esp32_datasheet_en.pdf}.
+\end{thebibliography}
+\end{document}

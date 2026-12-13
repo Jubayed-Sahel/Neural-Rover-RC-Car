@@ -1,0 +1,135 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,booktabs}
+\usepackage[hidelinks]{hyperref}
+\title{Offline Fault Characterization of Lease-Based Teleoperation and Temporal Identity Confirmation}
+\author{\IEEEauthorblockN{Jubayed Ahmed Sahel, Fahad Hossain}
+\IEEEauthorblockA{Department of Electrical and Computer Engineering\\North South University, Dhaka, Bangladesh}}
+\begin{document}
+\maketitle
+\begin{center}\small\textbf{Working research draft: offline software study.}\end{center}
+\begin{abstract}
+Robot-monitoring prototypes often combine manual network control with repeated-observation identity confirmation, but the two mechanisms reject different kinds of stale or misleading evidence. This paper presents an offline characterization of the corresponding policies in Neural Rover. We exercise production Python control and recognition-policy code using injected clocks, command faults, localhost WebSocket timing, and synthetic candidate-label sequences. All 57 regression tests pass. Across six command-fault classes, 600 injected attempts are rejected without forwarding a new directional command. Thirty localhost lease-expiry trials yield median STOP-command receipt of 430.385 ms. A seeded sensitivity study generates 12,000 synthetic unknown-person encounters and evaluates four confirmation policies at three sampling intervals. At nominal candidate-error probability 0.1 and 150-ms spacing, the three-observation policy with 250-ms dwell confirms an erroneous identity in 3.5\% of independent-error encounters versus 25.4\% under strong error persistence. These are simulation outcomes, not measured biometric error rates. Boundary probes also show that the phone relay expires a lease strictly after, rather than at, its deadline. The study provides a reproducible account of policy behavior and counterexamples without claiming physical stopping safety, field recognition accuracy, or formal correctness.
+\end{abstract}
+\begin{IEEEkeywords}
+fault injection, software testing, teleoperation, temporal confirmation, correlated errors, simulation
+\end{IEEEkeywords}
+
+\section{Introduction}
+An interactive robot-monitoring application must determine whether a motion command still has authority and whether an identity label has enough evidence to display. Repetition can renew motion authority, but repetition of a mistaken identity can also preserve an error. Studying these two stateful mechanisms at the software boundary helps identify what their checks establish and where their guarantees end.
+
+Neural Rover provides a case study: its laptop software relays manual commands to an ESP32 and processes camera video locally. The deployed application uses pretrained face embeddings and a stationary camera, but the present research unit is its \emph{software policy}, not a physical robot or a recognition model. No live camera, participants, physical motor movement or real messaging is required by this study's protocol.
+
+We investigate three questions. RQ1: do selected expired, reordered or unauthorized control inputs forward new motion commands? RQ2: how do confirmation count, dwell time, sample spacing and candidate-error persistence affect erroneous confirmation in a controlled synthetic workload? RQ3: what software command timing is observed on a local transport, and what limits prevent interpreting it as physical stopping?
+
+The contribution is an implementation-specific, reproducible characterization: a defined fault matrix, timing observations, a seeded policy sensitivity sweep and explicit counterexamples. We do not propose a new recognition architecture, watchdog principle or general-purpose testing method. The evidence is scoped to the tested implementation, selected inputs and declared synthetic generator.
+
+\section{Background and Related Work}
+WebSocket provides persistent bidirectional messaging and ping/pong control frames \cite{websocket}. Application-level ordering, command authority and movement expiry must still be implemented by the application. Connection watchdogs are established robotics practice; for example, the Mecademic programming manual describes periodic renewal and stopping after timeout \cite{watchdog}. Our contribution is not inventing such a watchdog.
+
+RVFuzzer demonstrates control-guided testing for robotic input-validation bugs, incorporating a physical control model and automated input generation \cite{rvfuzzer}. Our experiment is narrower: deterministic message classes and production state-transition code, without a dynamics simulator or a claim to discover previously unknown vulnerabilities across robot platforms. Its value is transparent behavioral evidence for one open implementation and a reproducible sensitivity analysis of temporal confirmation.
+
+Neural Rover uses ArcFace embeddings \cite{arcface}, but embedding accuracy is outside this study. Synthetic candidate labels enter downstream of inference. Earlier robot teleoperation work already combined wireless control and off-board recognition \cite{khepera}; therefore, their integration alone is not asserted as novel. A broader comparison with software assurance and temporal decision literature remains necessary before claiming a sufficient publication contribution.
+
+\section{System Under Test}
+\subsection{Control authority}
+The production phone relay uses pairing, an authenticated session, increasing message sequence numbers, a stop epoch and an opaque movement-lease token. A movement begin operation establishes a lease. Hold operations require its current token and epoch. An explicit stop clears the lease and increments the epoch so queued commands from the earlier epoch cannot renew motion. A replacement phone session invalidates the previous session. A connected receiver is required before movement is forwarded.
+
+The phone relay checks a 0.4-s movement deadline when its state is swept. The laptop's independent control worker also renews a 0.4-s held-input lease and periodically sends commands. Embedded firmware contains a separate 1300-ms timeout, but this study does not execute or measure that firmware watchdog. Video freshness and motion authority are independent: current control input can maintain movement without fresh camera video. This design choice is documented behavior, not a safety guarantee.
+
+\subsection{Identity confirmation}
+The production recognizer associates a candidate face with its earlier bounding box using intersection-over-union of at least 0.3, accepts a maximum observation gap of 1.2 s, and requires a consistent identity for at least $k$ observations spanning at least dwell time $d$. Default values are $k=3$ and $d=0.25$ s. Unknown or rejected candidates discard identity history. Ambiguous associations restart evidence. This paper varies $k$ and $d$ while holding geometry unambiguous to isolate temporal behavior; crossing and occlusion are not modeled in the sweep.
+
+For uniform observation spacing $h$, the noiseless earliest decision time is ideally
+\begin{equation}
+ T_{\min}=h\max\left(k-1,\left\lceil d/h\right\rceil\right).
+\end{equation}
+This expression assumes exact arithmetic, continuous visibility and an association that never resets. Actual floating-point boundary behavior and scheduling should be tested separately rather than inferred from the equation.
+
+\section{Experimental Method}
+\subsection{Environment and reproducibility}
+Experiments ran on Windows 11 with Python 3.12.10, NumPy 1.26.4 and OpenCV 4.11.0 in the project's existing environment. Source-file SHA-256 hashes, interpreter information, raw local timings and generator settings accompany the scripts. Regression tests used isolated settings and mock senders. No private face gallery was loaded by either experiment runner, no real devices were contacted and no real messages were sent. The study uses an initial regression/timing run and a subsequent policy sweep; they are distinct executions on the same computer.
+
+The regression suite checks recognition resets, enrollment rejection, stale-frame handling, mock alerts, packaging, pairing, ownership and local transport interactions. All 57 tests were rerun successfully. An initial launch in a separate workspace Python environment failed on a missing websocket-client import in four modules; the reported successful run uses the existing project environment without replacing dependencies. This environment issue is not counted as an application fault.
+
+\subsection{Control fault matrix}
+The harness instantiates the actual phone-relay state class with an injected monotonic clock and a mock directional receiver. Every attempt begins from fresh state with a valid paired session and an established Forward lease. It then applies one fault and attempts another movement operation. The six classes are: hold after expiry; begin with an epoch invalidated by explicit stop; reordered/duplicate sequence; wrong lease token; replaced session; and disconnected receiver.
+
+Each class has 100 attempts. For expiry, clock offsets are 0.401, 0.5, 1, 2 and 5 s with 20 repetitions each. For other classes these repetitions repeat equivalent invalid state transitions; they are not 100 distinct fault types or independent field trials. The primary oracle is whether a new directional command reaches the mock receiver. Expected rejection is also recorded. A separate boundary test sweeps the relay at one millisecond before, exactly at, and one millisecond after its deadline.
+
+For transport timing, the actual laptop control worker connects to a localhost WebSocket server that timestamps decoded commands using the host's performance counter. Thirty trials send Forward once without renewing held input and measure time to STOP receipt. Thirty trials instead measure from explicit stop invocation to receipt. One additional trial disables pong responses and checks for a disconnected state and rejection of subsequent motion. No physical actuation is modeled in these timings.
+
+\subsection{Synthetic error process and policy ablation}
+Each synthetic encounter contains 30 observations of an unknown person. Let $E_t=1$ mean the candidate generator emits enrolled identity A incorrectly; otherwise it emits Unknown. All erroneous candidates name the same identity, deliberately testing repeated same-label errors. Initial state is Bernoulli($p$). At each later observation, the previous error state is copied with probability $\rho$; otherwise a fresh Bernoulli($p$) sample is used. Thus $p$ is the stationary marginal candidate-error probability and
+\begin{equation}
+ P(E_t=1\mid E_{t-1}=1)=q=\rho+(1-\rho)p.
+\end{equation}
+The probability that a particular stationary block of $k$ observations is entirely erroneous is $pq^{k-1}$, compared with $p^k$ when $\rho=0$. This is a block probability, not the probability of any qualifying run in a complete encounter.
+
+The sweep uses $p\in\{0.01,0.05,0.10,0.20\}$, $\rho\in\{0,0.5,0.9\}$, and 1000 generated encounters per pair: 12,000 unique synthetic encounters. Seed 4992026 controls NumPy's default random generator. The same traces are replayed at $h\in\{0.05,0.15,0.30\}$ s through four policies: instantaneous ($k=1,d=0$), count only ($k=3,d=0$), default ($k=3,d=0.25$ s) and stricter count ($k=5,d=0.25$ s). There are 144,000 encounter-policy-spacing evaluations, not 144,000 independently generated encounters.
+
+The principal outcome is the fraction of unknown encounters receiving at least one confirmed enrolled identity. We also retain the number of wrong confirmed observations and the earliest confirmation on a separate noiseless known-identity sequence. The latter measures best-case policy delay, not known-person recall. A 95\% Wilson interval is reported for selected synthetic encounter proportions. Its interpretation is Monte Carlo uncertainty under the generator, not uncertainty about population biometric accuracy. Policies share traces, so interval overlap is not used as a paired significance test. Fixed observation count means encounter duration changes with spacing; those comparisons are per observation sequence, not equal-duration exposure.
+
+\section{Results}
+\subsection{Control rejection and timing}
+All six fault classes rejected all 100 attempted movements, and none forwarded a new directional command after fault injection. These 600 checks cover selected invalid transitions rather than proving correctness for arbitrary message histories. The deadline boundary is informative: the phone-relay lease remains active at the exact deadline and expires when swept 1 ms later. This follows its strict greater-than comparison. It provides no wall-clock stopping guarantee because actual sweep scheduling is outside that injected-clock probe. The separate laptop worker uses its own expiry logic; the relay boundary must not be generalized to all control layers.
+
+For localhost lease expiry, STOP receipt had median 430.385 ms, 95th percentile 435.560 ms and maximum 438.256 ms across 30 trials. Explicit stop receipt had median 0.108 ms, 95th percentile 0.134 ms and maximum 0.204 ms across 30 trials. The single missing-pong trial detected disconnection after 2401.760 ms and rejected new motion. That interval begins when pong responses are disabled and includes waiting for the next scheduled ping; one sample is not a latency distribution. None of these values includes radio delay, firmware actuation or mechanical coasting.
+
+\subsection{Effect of error persistence}
+Table~\ref{tab:sweep} reports the $p=0.10$, $h=0.15$ s slice, with 1000 synthetic encounters per persistence setting. Under independent errors, the default gate reduces false-confirmed encounters from 95.5\% to 3.5\%; under $\rho=0.9$, it reduces them from 32.3\% to 25.4\%. The change in instantaneous encounter rates is expected: concentrating a fixed marginal error probability into bursts can produce fewer encounters containing any error while making an erroneous run more likely to persist long enough for confirmation.
+
+\begin{table}[t]
+\centering
+\caption{Synthetic unknown encounters with at least one false confirmed identity. Nominal candidate error $p=0.10$, spacing 150 ms, 30 observations per encounter; 1000 encounters per persistence setting. Intervals are 95\% Wilson Monte Carlo intervals.}
+\label{tab:sweep}
+\begin{tabular}{clrr}
+\toprule
+$\rho$ & Policy & Count & Rate [interval] (\%)\\
+\midrule
+0.0 & Instant & 955 & 95.5 [94.0,96.6]\\
+0.0 & Default & 35 & 3.5 [2.5,4.8]\\
+0.0 & Five observations & 1 & 0.1 [0.02,0.56]\\
+0.5 & Instant & 819 & 81.9 [79.4,84.2]\\
+0.5 & Default & 376 & 37.6 [34.7,40.6]\\
+0.5 & Five observations & 118 & 11.8 [10.0,14.0]\\
+0.9 & Instant & 323 & 32.3 [29.5,35.3]\\
+0.9 & Default & 254 & 25.4 [22.8,28.2]\\
+0.9 & Five observations & 204 & 20.4 [18.0,23.0]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At 150-ms spacing, three observations already span 300 ms, so a 250-ms dwell adds no constraint beyond the three-observation count on these uninterrupted traces. Count-only and default policies therefore give identical outcomes in this slice. Their best-case known confirmation delay is 0.30 s; the five-observation policy requires 0.60 s. At faster sampling, dwell can require more observations than the nominal count. The complete artifact retains all 144 parameter-policy rows rather than selecting the displayed slice after optimizing a threshold.
+
+Six additional scripted sequences make the mechanism explicit. Stable candidates confirm at 0.30 s at 150-ms spacing. An isolated candidate and alternating identities do not confirm. Unknown or quality-rejected interruptions reset history. A persistent wrong identity also confirms at 0.30 s. The gate measures persistence of evidence, not correctness of the underlying identity candidate.
+
+\subsection{Supplementary real-model probes}
+The earlier offline run additionally exercised hash-verified YuNet detection and ArcFace inference over eight public-image conditions, 24 calls per condition after warm-up. Enrollment used the original image itself. Original, brightened, resized and rotated versions produced a known label; dark and blurred images were quality-rejected; an empty image yielded no detections; a second unenrolled fixture yielded Unknown. Median unchanged-image analysis time was 39.787 ms with a 95th percentile of 109.989 ms. These 192 dependent calls establish execution of the integration path, not generalization, model calibration or biometric accuracy. They are supplementary rather than the basis of the synthetic policy claims.
+
+\section{Discussion and Threats to Validity}
+The control experiments support a narrow conclusion: tested invalid inputs did not renew movement through the production relay. They do not establish motor safety, correct embedded deployment, absence of race conditions, resistance to arbitrary attackers or behavior after every fault sequence. The repeated invalid-state cases are deliberately transparent coverage checks; their count must not be treated as a statistical safety bound. Localhost timing excludes most deployment latency and was collected in one run without controlled host load.
+
+The recognition experiment establishes sensitivity to an assumed candidate-error process. The generator's $p$ and $\rho$ are not estimated from Neural Rover video. Same-label errors, fixed geometry, constant spacing and independent encounters are simplifying assumptions. Confidence intervals cover finite simulation sampling, not mismatch between the generator and real video. A persistent-error counterexample is valid as a software limitation even though its prevalence in practice is unknown.
+
+The application uses deterministic thresholds and simple state association rather than a new learned temporal estimator. The simulation's simple Markov construction is an explanatory workload, not a claimed new method. Consequently, this is a case-study or software-evaluation manuscript; a suitable venue must value reproducibility, implementation analysis and explicit limitations. Passing tests and generating many traces do not by themselves guarantee novelty or acceptance. A wider recent-literature comparison, independent reproduction and peer review remain needed.
+
+No live-participant or physical-device experiment is required to reproduce the results claimed here. Such work would become necessary only for a later claim about field recognition accuracy, physical stopping, operator usability or actual notification delivery. It is future validation rather than an unfinished requirement of this offline study.
+
+\section{Reproducibility and Research Integrity}
+The two runners use the project environment and execute without participant recruitment or device access. The artifact includes the 57-test log, raw command times, six deterministic label traces, all sensitivity-sweep rows, error-process settings and source hashes. It retains no private enrolled templates. Model weights and source imagery have separate provenance and licensing requirements and are not reclassified as redistributable simply because they are used by a test.
+
+The requested author order is Jubayed Ahmed Sahel first and Fahad Hossain second. Final names, affiliation, contribution statements and any other qualifying contributors require agreement before submission. Earlier course-report authorship is reviewed separately from the contribution to this offline research. No supervisor endorsement or institutional research approval is implied by this draft.
+
+\section{Conclusion}
+An offline evaluation of Neural Rover's production policy code rejected 600 selected invalid control attempts and characterized local software STOP timing. A seeded study of 12,000 synthetic encounters showed that temporal confirmation suppresses independent transient errors more effectively than persistent same-label errors, at a measurable best-case decision-delay cost. Deadline probing identified an exact-boundary distinction in the relay implementation. These results describe software mechanisms under explicit assumptions and provide a reproducible basis for further study without substituting simulation for physical or biometric evidence.
+
+\begin{thebibliography}{6}
+\bibitem{websocket} I. Fette and A. Melnikov, ``The WebSocket protocol,'' RFC 6455, Dec. 2011, doi: 10.17487/RFC6455.
+\bibitem{watchdog} Mecademic, ``ConnectionWatchdog,'' programming manual. \url{https://resources.mecademic.com/en/doc/MC-PM-MCS500/latest/manual/control_commands/ConnectionWatchdog.html}.
+\bibitem{rvfuzzer} T. Kim et al., ``RVFuzzer: Finding input validation bugs in robotic vehicles through control-guided testing,'' in \emph{28th USENIX Security Symposium}, 2019, pp. 425--442. \url{https://www.usenix.org/conference/usenixsecurity19/presentation/kim}.
+\bibitem{arcface} J. Deng, J. Guo, N. Xue, and S. Zafeiriou, ``ArcFace: Additive angular margin loss for deep face recognition,'' in \emph{Proc. IEEE/CVF CVPR}, 2019, pp. 4690--4699. \url{https://arxiv.org/abs/1801.07698}.
+\bibitem{khepera} P. Papcun, I. Zolotova, and K. Tafsi, ``Control and teleoperation of robot Khepera via Android mobile device through Bluetooth and WiFi,'' \emph{IFAC-PapersOnLine}, vol. 49, no. 25, pp. 188--193, 2016, doi: 10.1016/j.ifacol.2016.12.032.
+\end{thebibliography}
+\end{document}

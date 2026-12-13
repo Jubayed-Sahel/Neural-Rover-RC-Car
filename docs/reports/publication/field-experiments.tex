@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\title{Neural Rover: Physical Experiment Checklist}
+\author{Jubayed Ahmed Sahel and Fahad Hossain}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Purpose.} Collect the missing evidence for a paper about recognition reliability and manual control. No completed result is implied by this protocol. Keep stationary-camera monitoring distinct from camera-on-rover recognition.
+
+\section*{1. Equipment and people to prepare}
+\begin{itemize}
+\item The working Tapo C212, its power adapter, configured local camera account, both RTSP streams, and its current local IP. Do not publish passwords or authenticated URLs.
+\item The actual ESP32 rover, charged battery, existing firmware, working motor drivers, a secure stand for wheels-raised trials, and an accessible physical power cutoff.
+\item The demonstration laptop, charger, cached face models, working project Python environment, and enough storage. Record CPU, RAM, OS, Python/OpenCV versions and exact model hashes.
+\item The actual 2.4-GHz hotspot or router and two phones if one phone cannot host the network and use the controller simultaneously. Internet is needed only for messaging tests and any device services that require it.
+\item A tape measure, floor distance markers, a camera tripod or fixed mount, an adjustable lamp, and a lux meter. A phone light-meter app may be used for a pilot if clearly described as approximate; do not present it as calibrated instrumentation.
+\item A phone capable of slow-motion video on a stable support, visible marks on wheels, and a timing reference visible in the recording. A logic analyzer plus GPIO marker and motion sensor/encoder provides stronger timing evidence if available. A screen stopwatch alone cannot align command and physical-motion times reliably.
+\item One operator and one observer for rover tests. Recruit consenting adults for recognition testing; discuss institutional review requirements with the department before recruitment or recording.
+\end{itemize}
+
+\section*{2. Decide and document before collecting data}
+\begin{enumerate}
+\item Confirm whether the C212 stays stationary. The current implementation and manuscript assume it does. A moving camera requires a separate vibration, motion-blur, mounting and power experiment.
+\item Obtain consent covering local face templates, any retained videos, access, retention, deletion, and publication of anonymized aggregates. Consent to testing is not automatically consent to publishing a face image. Use participant codes rather than names in research logs.
+\item Start with a small feasibility rehearsal, then aim for a pilot of 10 enrolled and 10 never-enrolled adult test participants, plus separate development/validation participants where feasible. This is a pilot target, not proof of sufficient statistical power. Small samples cannot establish rare-error or demographic fairness claims.
+\item Separate enrollment, threshold validation, and final testing by recording session, preferably day. Never use enrollment photographs as final-test evidence. Do not tune thresholds on test participants' outcomes.
+\item Freeze the code revision, gallery size, template counts, model hashes, lighting bands, distance settings, identity thresholds, and temporal settings before the final test. Document any deviations.
+\end{enumerate}
+
+\section*{3. Recognition experiment}
+\begin{enumerate}
+\item Mount the camera at a recorded height. Mark 1, 2, and 3 m from the camera, adjusting only if faces are not visible. Set three repeatable lighting conditions and measure actual lux at the face. Record backlighting, camera exposure settings if accessible, and face width in pixels.
+\item Enroll known participants in a separate session using clear, varied views. Keep unknown participants out of the gallery. Select thresholds with separate validation recordings and then freeze them.
+\item For every test participant, run both stream modes at every lighting and distance combination, counterbalancing order. Use at least three independent entry--exit encounters per condition. At 20 people, two streams, three light levels, three distances and three repeats, the full pilot has 1080 encounters. Rehearse a smaller subset first to estimate session time.
+\item Label each encounter with expected identity or unknown, visibility start/end, and image-quality condition. Record correct label, wrong label, rejection/no decision, quality rejections, and first stable correct-label time. Retain all failed detections in the denominator.
+\item Replay the same consented encounters through the baseline and each policy ablation. Include a threshold-only baseline, quality screening, ambiguity screening, and temporal confirmation. Synthetic copies of one image do not create independent trials.
+\item Report participant/session uncertainty, decision coverage and false identification together. Add walking, face yaw and two-person crossing as separate stress conditions after the primary protocol works.
+\end{enumerate}
+
+\section*{4. Physical stopping experiment}
+\begin{enumerate}
+\item First raise the wheels securely. Verify explicit STOP, release, disconnect and network-loss stopping before any floor trial. Keep a second person at the physical cutoff. Do not inject faults while driving near people or obstacles.
+\item Synchronize command/fault timing with the physical wheel recording using a visible instrumentation marker. Measure electrical stop command and actual wheel cessation separately. State timing resolution and synchronization uncertainty; at 240 frames/s, a frame interval is approximately 4.17 ms, before synchronization error.
+\item Run at least 30 repetitions each for input release, explicit stop, focus loss, phone-session expiry, control-link interruption, and laptop-process termination. Delayed/reordered commands can first be injected in simulation. Explain the real fault mechanism and clock origin for every physical condition.
+\item Repeat the primary release and disconnect tests with recognition active; compare with control-only operation. Record initial speed, battery voltage, surface, event time, final-motion time, stopping distance for floor trials, and any missed stop.
+\item Do not confuse camera loss with control loss. Current software allows movement while held input is renewed even if video disappears. Test and report that behavior separately; do not call it guaranteed safe operation.
+\end{enumerate}
+
+\section*{5. Notifications and sustained operation}
+\begin{enumerate}
+\item Use a private Telegram chat whose recipient has agreed to the test. Record recognition-candidate time, stable-label time, message-enqueue time, API response, and actual phone receipt. Have the recipient confirm receipt; API success is a different endpoint.
+\item Test at least 30 intended notification events separated according to cooldown, plus duplicates within cooldown, unknown faces, Internet loss and restoration. Keep notifications disabled during recognition ablations unless notification effects are part of the planned comparison.
+\item Run three 30-minute full-system sessions on the intended hotspot. Log CPU load, memory, sampled analysis time, reconnects, stale-result rejection, control faults and startup success. Record manual interventions and all failed runs.
+\end{enumerate}
+
+\section*{6. Minimum event log and submission gate}
+For each encounter retain: pseudonymous participant ID, session ID, condition, stream resolution, measured distance and lux, expected identity class, algorithm variant, detection outcome, final identity outcome, decision delay, and exclusion reason if any. For stopping trials retain: condition, repetition, load, fault timestamp, STOP-command timestamp if available, wheel-stop timestamp, speed, battery voltage and instrumentation uncertainty. Never put credentials or raw embeddings in the research log.
+
+Before submission, provide the complete event counts and uncertainty, reproducible analysis scripts, comparison against prior work, exact bill of materials if claiming low cost, consent and institutional review statements as applicable, and agreed author contributions. Current software experiments supply functional and local timing evidence; they cannot replace this physical and participant evidence.
+\end{document}

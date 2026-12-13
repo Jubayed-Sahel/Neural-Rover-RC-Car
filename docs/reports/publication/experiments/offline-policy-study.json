@@ -1,0 +1,2525 @@
+{
+  "date_local": "2026-12-06T23:34:43.297782+06:00",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "real_devices_contacted": false,
+  "participants_used": false,
+  "control": {
+    "conditions": {
+      "expired_lease": {
+        "attempts": 100,
+        "accepted": 0,
+        "rejected": 100,
+        "direction_commands_after_fault": 0
+      },
+      "explicit_stop_old_epoch": {
+        "attempts": 100,
+        "accepted": 0,
+        "rejected": 100,
+        "direction_commands_after_fault": 0
+      },
+      "out_of_order_hold": {
+        "attempts": 100,
+        "accepted": 0,
+        "rejected": 100,
+        "direction_commands_after_fault": 0
+      },
+      "wrong_lease": {
+        "attempts": 100,
+        "accepted": 0,
+        "rejected": 100,
+        "direction_commands_after_fault": 0
+      },
+      "replaced_session": {
+        "attempts": 100,
+        "accepted": 0,
+        "rejected": 100,
+        "direction_commands_after_fault": 0
+      },
+      "disconnected_receiver": {
+        "attempts": 100,
+        "accepted": 0,
+        "rejected": 100,
+        "direction_commands_after_fault": 0
+      }
+    },
+    "boundary": [
+      {
+        "offset_from_deadline_ms": -1.0,
+        "lease_active": true,
+        "last_command": "F"
+      },
+      {
+        "offset_from_deadline_ms": 0.0,
+        "lease_active": true,
+        "last_command": "F"
+      },
+      {
+        "offset_from_deadline_ms": 1.0,
+        "lease_active": false,
+        "last_command": "S"
+      }
+    ],
+    "scope": "Injected clock and mock receiver; repeated inputs are coverage probes, not independent field trials"
+  },
+  "recognition": {
+    "seed": 4992026,
+    "assumptions": "Synthetic unknown encounters. All erroneous observations name A. Markov persistence rho; marginal candidate error p. Fixed geometry, no crossing, deterministic sample spacing. Encounters are independent within a generated cell; same traces are reused across policies and spacings.",
+    "unique_synthetic_encounters": 12000,
+    "policy_spacing_evaluations": 144000,
+    "rows": [
+      {
+        "error_probability": 0.01,
+        "persistence": 0.0,
+        "interval_seconds": 0.05,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0102,
+        "false_label_encounters": 266,
+        "false_label_encounter_fraction": 0.266,
+        "wilson_95_mc_interval": [
+          0.2395462548357791,
+          0.29424473370265175
+        ],
+        "confirmed_wrong_observations": 306,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.0,
+        "interval_seconds": 0.05,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0102,
+        "false_label_encounters": 0,
+        "false_label_encounter_fraction": 0.0,
+        "wilson_95_mc_interval": [
+          0.0,
+          0.003826898586390522
+        ],
+        "confirmed_wrong_observations": 0,
+        "noiseless_known_confirmation_seconds": 0.1
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.0,
+        "interval_seconds": 0.05,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0102,
+        "false_label_encounters": 0,
+        "false_label_encounter_fraction": 0.0,
+        "wilson_95_mc_interval": [
+          0.0,
+          0.003826898586390522
+        ],
+        "confirmed_wrong_observations": 0,
+        "noiseless_known_confirmation_seconds": 0.25
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.0,
+        "interval_seconds": 0.05,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0102,
+        "false_label_encounters": 0,
+        "false_label_encounter_fraction": 0.0,
+        "wilson_95_mc_interval": [
+          0.0,
+          0.003826898586390522
+        ],
+        "confirmed_wrong_observations": 0,
+        "noiseless_known_confirmation_seconds": 0.25
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.0,
+        "interval_seconds": 0.15,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0102,
+        "false_label_encounters": 266,
+        "false_label_encounter_fraction": 0.266,
+        "wilson_95_mc_interval": [
+          0.2395462548357791,
+          0.29424473370265175
+        ],
+        "confirmed_wrong_observations": 306,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.0,
+        "interval_seconds": 0.15,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0102,
+        "false_label_encounters": 0,
+        "false_label_encounter_fraction": 0.0,
+        "wilson_95_mc_interval": [
+          0.0,
+          0.003826898586390522
+        ],
+        "confirmed_wrong_observations": 0,
+        "noiseless_known_confirmation_seconds": 0.3
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.0,
+        "interval_seconds": 0.15,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0102,
+        "false_label_encounters": 0,
+        "false_label_encounter_fraction": 0.0,
+        "wilson_95_mc_interval": [
+          0.0,
+          0.003826898586390522
+        ],
+        "confirmed_wrong_observations": 0,
+        "noiseless_known_confirmation_seconds": 0.3
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.0,
+        "interval_seconds": 0.15,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0102,
+        "false_label_encounters": 0,
+        "false_label_encounter_fraction": 0.0,
+        "wilson_95_mc_interval": [
+          0.0,
+          0.003826898586390522
+        ],
+        "confirmed_wrong_observations": 0,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.0,
+        "interval_seconds": 0.3,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0102,
+        "false_label_encounters": 266,
+        "false_label_encounter_fraction": 0.266,
+        "wilson_95_mc_interval": [
+          0.2395462548357791,
+          0.29424473370265175
+        ],
+        "confirmed_wrong_observations": 306,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.0,
+        "interval_seconds": 0.3,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0102,
+        "false_label_encounters": 0,
+        "false_label_encounter_fraction": 0.0,
+        "wilson_95_mc_interval": [
+          0.0,
+          0.003826898586390522
+        ],
+        "confirmed_wrong_observations": 0,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.0,
+        "interval_seconds": 0.3,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0102,
+        "false_label_encounters": 0,
+        "false_label_encounter_fraction": 0.0,
+        "wilson_95_mc_interval": [
+          0.0,
+          0.003826898586390522
+        ],
+        "confirmed_wrong_observations": 0,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.0,
+        "interval_seconds": 0.3,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0102,
+        "false_label_encounters": 0,
+        "false_label_encounter_fraction": 0.0,
+        "wilson_95_mc_interval": [
+          0.0,
+          0.003826898586390522
+        ],
+        "confirmed_wrong_observations": 0,
+        "noiseless_known_confirmation_seconds": 1.2
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.5,
+        "interval_seconds": 0.05,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.009833333333333333,
+        "false_label_encounters": 143,
+        "false_label_encounter_fraction": 0.143,
+        "wilson_95_mc_interval": [
+          0.12266696873653778,
+          0.16606543685414507
+        ],
+        "confirmed_wrong_observations": 295,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.5,
+        "interval_seconds": 0.05,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.009833333333333333,
+        "false_label_encounters": 31,
+        "false_label_encounter_fraction": 0.031,
+        "wilson_95_mc_interval": [
+          0.02192386473850233,
+          0.04366576613553199
+        ],
+        "confirmed_wrong_observations": 70,
+        "noiseless_known_confirmation_seconds": 0.1
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.5,
+        "interval_seconds": 0.05,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.009833333333333333,
+        "false_label_encounters": 8,
+        "false_label_encounter_fraction": 0.008,
+        "wilson_95_mc_interval": [
+          0.004059147003819635,
+          0.01570652120518864
+        ],
+        "confirmed_wrong_observations": 11,
+        "noiseless_known_confirmation_seconds": 0.25
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.5,
+        "interval_seconds": 0.05,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.009833333333333333,
+        "false_label_encounters": 8,
+        "false_label_encounter_fraction": 0.008,
+        "wilson_95_mc_interval": [
+          0.004059147003819635,
+          0.01570652120518864
+        ],
+        "confirmed_wrong_observations": 11,
+        "noiseless_known_confirmation_seconds": 0.25
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.5,
+        "interval_seconds": 0.15,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.009833333333333333,
+        "false_label_encounters": 143,
+        "false_label_encounter_fraction": 0.143,
+        "wilson_95_mc_interval": [
+          0.12266696873653778,
+          0.16606543685414507
+        ],
+        "confirmed_wrong_observations": 295,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.5,
+        "interval_seconds": 0.15,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.009833333333333333,
+        "false_label_encounters": 31,
+        "false_label_encounter_fraction": 0.031,
+        "wilson_95_mc_interval": [
+          0.02192386473850233,
+          0.04366576613553199
+        ],
+        "confirmed_wrong_observations": 70,
+        "noiseless_known_confirmation_seconds": 0.3
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.5,
+        "interval_seconds": 0.15,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.009833333333333333,
+        "false_label_encounters": 31,
+        "false_label_encounter_fraction": 0.031,
+        "wilson_95_mc_interval": [
+          0.02192386473850233,
+          0.04366576613553199
+        ],
+        "confirmed_wrong_observations": 70,
+        "noiseless_known_confirmation_seconds": 0.3
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.5,
+        "interval_seconds": 0.15,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.009833333333333333,
+        "false_label_encounters": 12,
+        "false_label_encounter_fraction": 0.012,
+        "wilson_95_mc_interval": [
+          0.006877579092159562,
+          0.020857473928157594
+        ],
+        "confirmed_wrong_observations": 23,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.5,
+        "interval_seconds": 0.3,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.009833333333333333,
+        "false_label_encounters": 143,
+        "false_label_encounter_fraction": 0.143,
+        "wilson_95_mc_interval": [
+          0.12266696873653778,
+          0.16606543685414507
+        ],
+        "confirmed_wrong_observations": 295,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.5,
+        "interval_seconds": 0.3,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.009833333333333333,
+        "false_label_encounters": 31,
+        "false_label_encounter_fraction": 0.031,
+        "wilson_95_mc_interval": [
+          0.02192386473850233,
+          0.04366576613553199
+        ],
+        "confirmed_wrong_observations": 70,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.5,
+        "interval_seconds": 0.3,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.009833333333333333,
+        "false_label_encounters": 31,
+        "false_label_encounter_fraction": 0.031,
+        "wilson_95_mc_interval": [
+          0.02192386473850233,
+          0.04366576613553199
+        ],
+        "confirmed_wrong_observations": 70,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.5,
+        "interval_seconds": 0.3,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.009833333333333333,
+        "false_label_encounters": 12,
+        "false_label_encounter_fraction": 0.012,
+        "wilson_95_mc_interval": [
+          0.006877579092159562,
+          0.020857473928157594
+        ],
+        "confirmed_wrong_observations": 23,
+        "noiseless_known_confirmation_seconds": 1.2
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.9,
+        "interval_seconds": 0.05,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0109,
+        "false_label_encounters": 40,
+        "false_label_encounter_fraction": 0.04,
+        "wilson_95_mc_interval": [
+          0.029510809273909453,
+          0.05400993742556984
+        ],
+        "confirmed_wrong_observations": 327,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.9,
+        "interval_seconds": 0.05,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0109,
+        "false_label_encounters": 34,
+        "false_label_encounter_fraction": 0.034,
+        "wilson_95_mc_interval": [
+          0.024431201022401962,
+          0.047135468460114016
+        ],
+        "confirmed_wrong_observations": 247,
+        "noiseless_known_confirmation_seconds": 0.1
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.9,
+        "interval_seconds": 0.05,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0109,
+        "false_label_encounters": 21,
+        "false_label_encounter_fraction": 0.021,
+        "wilson_95_mc_interval": [
+          0.013775634089646441,
+          0.03189053475611569
+        ],
+        "confirmed_wrong_observations": 153,
+        "noiseless_known_confirmation_seconds": 0.25
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.9,
+        "interval_seconds": 0.05,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0109,
+        "false_label_encounters": 21,
+        "false_label_encounter_fraction": 0.021,
+        "wilson_95_mc_interval": [
+          0.013775634089646441,
+          0.03189053475611569
+        ],
+        "confirmed_wrong_observations": 153,
+        "noiseless_known_confirmation_seconds": 0.25
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.9,
+        "interval_seconds": 0.15,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0109,
+        "false_label_encounters": 40,
+        "false_label_encounter_fraction": 0.04,
+        "wilson_95_mc_interval": [
+          0.029510809273909453,
+          0.05400993742556984
+        ],
+        "confirmed_wrong_observations": 327,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.9,
+        "interval_seconds": 0.15,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0109,
+        "false_label_encounters": 34,
+        "false_label_encounter_fraction": 0.034,
+        "wilson_95_mc_interval": [
+          0.024431201022401962,
+          0.047135468460114016
+        ],
+        "confirmed_wrong_observations": 247,
+        "noiseless_known_confirmation_seconds": 0.3
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.9,
+        "interval_seconds": 0.15,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0109,
+        "false_label_encounters": 34,
+        "false_label_encounter_fraction": 0.034,
+        "wilson_95_mc_interval": [
+          0.024431201022401962,
+          0.047135468460114016
+        ],
+        "confirmed_wrong_observations": 247,
+        "noiseless_known_confirmation_seconds": 0.3
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.9,
+        "interval_seconds": 0.15,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0109,
+        "false_label_encounters": 28,
+        "false_label_encounter_fraction": 0.028,
+        "wilson_95_mc_interval": [
+          0.019442147463132154,
+          0.040170444802420505
+        ],
+        "confirmed_wrong_observations": 181,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.9,
+        "interval_seconds": 0.3,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0109,
+        "false_label_encounters": 40,
+        "false_label_encounter_fraction": 0.04,
+        "wilson_95_mc_interval": [
+          0.029510809273909453,
+          0.05400993742556984
+        ],
+        "confirmed_wrong_observations": 327,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.9,
+        "interval_seconds": 0.3,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0109,
+        "false_label_encounters": 34,
+        "false_label_encounter_fraction": 0.034,
+        "wilson_95_mc_interval": [
+          0.024431201022401962,
+          0.047135468460114016
+        ],
+        "confirmed_wrong_observations": 247,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.9,
+        "interval_seconds": 0.3,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0109,
+        "false_label_encounters": 34,
+        "false_label_encounter_fraction": 0.034,
+        "wilson_95_mc_interval": [
+          0.024431201022401962,
+          0.047135468460114016
+        ],
+        "confirmed_wrong_observations": 247,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.01,
+        "persistence": 0.9,
+        "interval_seconds": 0.3,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0109,
+        "false_label_encounters": 28,
+        "false_label_encounter_fraction": 0.028,
+        "wilson_95_mc_interval": [
+          0.019442147463132154,
+          0.040170444802420505
+        ],
+        "confirmed_wrong_observations": 181,
+        "noiseless_known_confirmation_seconds": 1.2
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.0,
+        "interval_seconds": 0.05,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0515,
+        "false_label_encounters": 799,
+        "false_label_encounter_fraction": 0.799,
+        "wilson_95_mc_interval": [
+          0.7730383163308918,
+          0.8226731983144467
+        ],
+        "confirmed_wrong_observations": 1545,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.0,
+        "interval_seconds": 0.05,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0515,
+        "false_label_encounters": 1,
+        "false_label_encounter_fraction": 0.001,
+        "wilson_95_mc_interval": [
+          0.00017654182905727116,
+          0.0056427029601604705
+        ],
+        "confirmed_wrong_observations": 1,
+        "noiseless_known_confirmation_seconds": 0.1
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.0,
+        "interval_seconds": 0.05,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0515,
+        "false_label_encounters": 0,
+        "false_label_encounter_fraction": 0.0,
+        "wilson_95_mc_interval": [
+          0.0,
+          0.003826898586390522
+        ],
+        "confirmed_wrong_observations": 0,
+        "noiseless_known_confirmation_seconds": 0.25
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.0,
+        "interval_seconds": 0.05,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0515,
+        "false_label_encounters": 0,
+        "false_label_encounter_fraction": 0.0,
+        "wilson_95_mc_interval": [
+          0.0,
+          0.003826898586390522
+        ],
+        "confirmed_wrong_observations": 0,
+        "noiseless_known_confirmation_seconds": 0.25
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.0,
+        "interval_seconds": 0.15,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0515,
+        "false_label_encounters": 799,
+        "false_label_encounter_fraction": 0.799,
+        "wilson_95_mc_interval": [
+          0.7730383163308918,
+          0.8226731983144467
+        ],
+        "confirmed_wrong_observations": 1545,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.0,
+        "interval_seconds": 0.15,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0515,
+        "false_label_encounters": 1,
+        "false_label_encounter_fraction": 0.001,
+        "wilson_95_mc_interval": [
+          0.00017654182905727116,
+          0.0056427029601604705
+        ],
+        "confirmed_wrong_observations": 1,
+        "noiseless_known_confirmation_seconds": 0.3
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.0,
+        "interval_seconds": 0.15,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0515,
+        "false_label_encounters": 1,
+        "false_label_encounter_fraction": 0.001,
+        "wilson_95_mc_interval": [
+          0.00017654182905727116,
+          0.0056427029601604705
+        ],
+        "confirmed_wrong_observations": 1,
+        "noiseless_known_confirmation_seconds": 0.3
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.0,
+        "interval_seconds": 0.15,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0515,
+        "false_label_encounters": 0,
+        "false_label_encounter_fraction": 0.0,
+        "wilson_95_mc_interval": [
+          0.0,
+          0.003826898586390522
+        ],
+        "confirmed_wrong_observations": 0,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.0,
+        "interval_seconds": 0.3,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0515,
+        "false_label_encounters": 799,
+        "false_label_encounter_fraction": 0.799,
+        "wilson_95_mc_interval": [
+          0.7730383163308918,
+          0.8226731983144467
+        ],
+        "confirmed_wrong_observations": 1545,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.0,
+        "interval_seconds": 0.3,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0515,
+        "false_label_encounters": 1,
+        "false_label_encounter_fraction": 0.001,
+        "wilson_95_mc_interval": [
+          0.00017654182905727116,
+          0.0056427029601604705
+        ],
+        "confirmed_wrong_observations": 1,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.0,
+        "interval_seconds": 0.3,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0515,
+        "false_label_encounters": 1,
+        "false_label_encounter_fraction": 0.001,
+        "wilson_95_mc_interval": [
+          0.00017654182905727116,
+          0.0056427029601604705
+        ],
+        "confirmed_wrong_observations": 1,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.0,
+        "interval_seconds": 0.3,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0515,
+        "false_label_encounters": 0,
+        "false_label_encounter_fraction": 0.0,
+        "wilson_95_mc_interval": [
+          0.0,
+          0.003826898586390522
+        ],
+        "confirmed_wrong_observations": 0,
+        "noiseless_known_confirmation_seconds": 1.2
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.5,
+        "interval_seconds": 0.05,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.051333333333333335,
+        "false_label_encounters": 525,
+        "false_label_encounter_fraction": 0.525,
+        "wilson_95_mc_interval": [
+          0.49401190147001434,
+          0.5557967536006662
+        ],
+        "confirmed_wrong_observations": 1540,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.5,
+        "interval_seconds": 0.05,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.051333333333333335,
+        "false_label_encounters": 178,
+        "false_label_encounter_fraction": 0.178,
+        "wilson_95_mc_interval": [
+          0.15553722047993956,
+          0.20292730220969596
+        ],
+        "confirmed_wrong_observations": 401,
+        "noiseless_known_confirmation_seconds": 0.1
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.5,
+        "interval_seconds": 0.05,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.051333333333333335,
+        "false_label_encounters": 28,
+        "false_label_encounter_fraction": 0.028,
+        "wilson_95_mc_interval": [
+          0.019442147463132154,
+          0.040170444802420505
+        ],
+        "confirmed_wrong_observations": 61,
+        "noiseless_known_confirmation_seconds": 0.25
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.5,
+        "interval_seconds": 0.05,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.051333333333333335,
+        "false_label_encounters": 28,
+        "false_label_encounter_fraction": 0.028,
+        "wilson_95_mc_interval": [
+          0.019442147463132154,
+          0.040170444802420505
+        ],
+        "confirmed_wrong_observations": 61,
+        "noiseless_known_confirmation_seconds": 0.25
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.5,
+        "interval_seconds": 0.15,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.051333333333333335,
+        "false_label_encounters": 525,
+        "false_label_encounter_fraction": 0.525,
+        "wilson_95_mc_interval": [
+          0.49401190147001434,
+          0.5557967536006662
+        ],
+        "confirmed_wrong_observations": 1540,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.5,
+        "interval_seconds": 0.15,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.051333333333333335,
+        "false_label_encounters": 178,
+        "false_label_encounter_fraction": 0.178,
+        "wilson_95_mc_interval": [
+          0.15553722047993956,
+          0.20292730220969596
+        ],
+        "confirmed_wrong_observations": 401,
+        "noiseless_known_confirmation_seconds": 0.3
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.5,
+        "interval_seconds": 0.15,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.051333333333333335,
+        "false_label_encounters": 178,
+        "false_label_encounter_fraction": 0.178,
+        "wilson_95_mc_interval": [
+          0.15553722047993956,
+          0.20292730220969596
+        ],
+        "confirmed_wrong_observations": 401,
+        "noiseless_known_confirmation_seconds": 0.3
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.5,
+        "interval_seconds": 0.15,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.051333333333333335,
+        "false_label_encounters": 50,
+        "false_label_encounter_fraction": 0.05,
+        "wilson_95_mc_interval": [
+          0.03813007264328188,
+          0.0653141360844696
+        ],
+        "confirmed_wrong_observations": 113,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.5,
+        "interval_seconds": 0.3,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.051333333333333335,
+        "false_label_encounters": 525,
+        "false_label_encounter_fraction": 0.525,
+        "wilson_95_mc_interval": [
+          0.49401190147001434,
+          0.5557967536006662
+        ],
+        "confirmed_wrong_observations": 1540,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.5,
+        "interval_seconds": 0.3,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.051333333333333335,
+        "false_label_encounters": 178,
+        "false_label_encounter_fraction": 0.178,
+        "wilson_95_mc_interval": [
+          0.15553722047993956,
+          0.20292730220969596
+        ],
+        "confirmed_wrong_observations": 401,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.5,
+        "interval_seconds": 0.3,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.051333333333333335,
+        "false_label_encounters": 178,
+        "false_label_encounter_fraction": 0.178,
+        "wilson_95_mc_interval": [
+          0.15553722047993956,
+          0.20292730220969596
+        ],
+        "confirmed_wrong_observations": 401,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.5,
+        "interval_seconds": 0.3,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.051333333333333335,
+        "false_label_encounters": 50,
+        "false_label_encounter_fraction": 0.05,
+        "wilson_95_mc_interval": [
+          0.03813007264328188,
+          0.0653141360844696
+        ],
+        "confirmed_wrong_observations": 113,
+        "noiseless_known_confirmation_seconds": 1.2
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.9,
+        "interval_seconds": 0.05,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.04596666666666667,
+        "false_label_encounters": 159,
+        "false_label_encounter_fraction": 0.159,
+        "wilson_95_mc_interval": [
+          0.13764593437383232,
+          0.18296401046208605
+        ],
+        "confirmed_wrong_observations": 1379,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.9,
+        "interval_seconds": 0.05,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.04596666666666667,
+        "false_label_encounters": 123,
+        "false_label_encounter_fraction": 0.123,
+        "wilson_95_mc_interval": [
+          0.10407382134719093,
+          0.14481166018694755
+        ],
+        "confirmed_wrong_observations": 1075,
+        "noiseless_known_confirmation_seconds": 0.1
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.9,
+        "interval_seconds": 0.05,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.04596666666666667,
+        "false_label_encounters": 85,
+        "false_label_encounter_fraction": 0.085,
+        "wilson_95_mc_interval": [
+          0.06926305688204971,
+          0.10391326894465445
+        ],
+        "confirmed_wrong_observations": 752,
+        "noiseless_known_confirmation_seconds": 0.25
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.9,
+        "interval_seconds": 0.05,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.04596666666666667,
+        "false_label_encounters": 85,
+        "false_label_encounter_fraction": 0.085,
+        "wilson_95_mc_interval": [
+          0.06926305688204971,
+          0.10391326894465445
+        ],
+        "confirmed_wrong_observations": 752,
+        "noiseless_known_confirmation_seconds": 0.25
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.9,
+        "interval_seconds": 0.15,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.04596666666666667,
+        "false_label_encounters": 159,
+        "false_label_encounter_fraction": 0.159,
+        "wilson_95_mc_interval": [
+          0.13764593437383232,
+          0.18296401046208605
+        ],
+        "confirmed_wrong_observations": 1379,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.9,
+        "interval_seconds": 0.15,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.04596666666666667,
+        "false_label_encounters": 123,
+        "false_label_encounter_fraction": 0.123,
+        "wilson_95_mc_interval": [
+          0.10407382134719093,
+          0.14481166018694755
+        ],
+        "confirmed_wrong_observations": 1075,
+        "noiseless_known_confirmation_seconds": 0.3
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.9,
+        "interval_seconds": 0.15,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.04596666666666667,
+        "false_label_encounters": 123,
+        "false_label_encounter_fraction": 0.123,
+        "wilson_95_mc_interval": [
+          0.10407382134719093,
+          0.14481166018694755
+        ],
+        "confirmed_wrong_observations": 1075,
+        "noiseless_known_confirmation_seconds": 0.3
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.9,
+        "interval_seconds": 0.15,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.04596666666666667,
+        "false_label_encounters": 92,
+        "false_label_encounter_fraction": 0.092,
+        "wilson_95_mc_interval": [
+          0.075613625710728,
+          0.11150912353576668
+        ],
+        "confirmed_wrong_observations": 844,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.9,
+        "interval_seconds": 0.3,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.04596666666666667,
+        "false_label_encounters": 159,
+        "false_label_encounter_fraction": 0.159,
+        "wilson_95_mc_interval": [
+          0.13764593437383232,
+          0.18296401046208605
+        ],
+        "confirmed_wrong_observations": 1379,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.9,
+        "interval_seconds": 0.3,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.04596666666666667,
+        "false_label_encounters": 123,
+        "false_label_encounter_fraction": 0.123,
+        "wilson_95_mc_interval": [
+          0.10407382134719093,
+          0.14481166018694755
+        ],
+        "confirmed_wrong_observations": 1075,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.9,
+        "interval_seconds": 0.3,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.04596666666666667,
+        "false_label_encounters": 123,
+        "false_label_encounter_fraction": 0.123,
+        "wilson_95_mc_interval": [
+          0.10407382134719093,
+          0.14481166018694755
+        ],
+        "confirmed_wrong_observations": 1075,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.05,
+        "persistence": 0.9,
+        "interval_seconds": 0.3,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.04596666666666667,
+        "false_label_encounters": 92,
+        "false_label_encounter_fraction": 0.092,
+        "wilson_95_mc_interval": [
+          0.075613625710728,
+          0.11150912353576668
+        ],
+        "confirmed_wrong_observations": 844,
+        "noiseless_known_confirmation_seconds": 1.2
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.0,
+        "interval_seconds": 0.05,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0989,
+        "false_label_encounters": 955,
+        "false_label_encounter_fraction": 0.955,
+        "wilson_95_mc_interval": [
+          0.940316857129231,
+          0.9662006651571536
+        ],
+        "confirmed_wrong_observations": 2967,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.0,
+        "interval_seconds": 0.05,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0989,
+        "false_label_encounters": 35,
+        "false_label_encounter_fraction": 0.035,
+        "wilson_95_mc_interval": [
+          0.0252721124850127,
+          0.0482869032003305
+        ],
+        "confirmed_wrong_observations": 40,
+        "noiseless_known_confirmation_seconds": 0.1
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.0,
+        "interval_seconds": 0.05,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0989,
+        "false_label_encounters": 0,
+        "false_label_encounter_fraction": 0.0,
+        "wilson_95_mc_interval": [
+          0.0,
+          0.003826898586390522
+        ],
+        "confirmed_wrong_observations": 0,
+        "noiseless_known_confirmation_seconds": 0.25
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.0,
+        "interval_seconds": 0.05,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0989,
+        "false_label_encounters": 0,
+        "false_label_encounter_fraction": 0.0,
+        "wilson_95_mc_interval": [
+          0.0,
+          0.003826898586390522
+        ],
+        "confirmed_wrong_observations": 0,
+        "noiseless_known_confirmation_seconds": 0.25
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.0,
+        "interval_seconds": 0.15,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0989,
+        "false_label_encounters": 955,
+        "false_label_encounter_fraction": 0.955,
+        "wilson_95_mc_interval": [
+          0.940316857129231,
+          0.9662006651571536
+        ],
+        "confirmed_wrong_observations": 2967,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.0,
+        "interval_seconds": 0.15,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0989,
+        "false_label_encounters": 35,
+        "false_label_encounter_fraction": 0.035,
+        "wilson_95_mc_interval": [
+          0.0252721124850127,
+          0.0482869032003305
+        ],
+        "confirmed_wrong_observations": 40,
+        "noiseless_known_confirmation_seconds": 0.3
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.0,
+        "interval_seconds": 0.15,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0989,
+        "false_label_encounters": 35,
+        "false_label_encounter_fraction": 0.035,
+        "wilson_95_mc_interval": [
+          0.0252721124850127,
+          0.0482869032003305
+        ],
+        "confirmed_wrong_observations": 40,
+        "noiseless_known_confirmation_seconds": 0.3
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.0,
+        "interval_seconds": 0.15,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0989,
+        "false_label_encounters": 1,
+        "false_label_encounter_fraction": 0.001,
+        "wilson_95_mc_interval": [
+          0.00017654182905727116,
+          0.0056427029601604705
+        ],
+        "confirmed_wrong_observations": 1,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.0,
+        "interval_seconds": 0.3,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0989,
+        "false_label_encounters": 955,
+        "false_label_encounter_fraction": 0.955,
+        "wilson_95_mc_interval": [
+          0.940316857129231,
+          0.9662006651571536
+        ],
+        "confirmed_wrong_observations": 2967,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.0,
+        "interval_seconds": 0.3,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0989,
+        "false_label_encounters": 35,
+        "false_label_encounter_fraction": 0.035,
+        "wilson_95_mc_interval": [
+          0.0252721124850127,
+          0.0482869032003305
+        ],
+        "confirmed_wrong_observations": 40,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.0,
+        "interval_seconds": 0.3,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0989,
+        "false_label_encounters": 35,
+        "false_label_encounter_fraction": 0.035,
+        "wilson_95_mc_interval": [
+          0.0252721124850127,
+          0.0482869032003305
+        ],
+        "confirmed_wrong_observations": 40,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.0,
+        "interval_seconds": 0.3,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.0989,
+        "false_label_encounters": 1,
+        "false_label_encounter_fraction": 0.001,
+        "wilson_95_mc_interval": [
+          0.00017654182905727116,
+          0.0056427029601604705
+        ],
+        "confirmed_wrong_observations": 1,
+        "noiseless_known_confirmation_seconds": 1.2
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.5,
+        "interval_seconds": 0.05,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.1062,
+        "false_label_encounters": 819,
+        "false_label_encounter_fraction": 0.819,
+        "wilson_95_mc_interval": [
+          0.7939299861359917,
+          0.8416284525658911
+        ],
+        "confirmed_wrong_observations": 3186,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.5,
+        "interval_seconds": 0.05,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.1062,
+        "false_label_encounters": 376,
+        "false_label_encounter_fraction": 0.376,
+        "wilson_95_mc_interval": [
+          0.3465060947278294,
+          0.4064429761215955
+        ],
+        "confirmed_wrong_observations": 942,
+        "noiseless_known_confirmation_seconds": 0.1
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.5,
+        "interval_seconds": 0.05,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.1062,
+        "false_label_encounters": 64,
+        "false_label_encounter_fraction": 0.064,
+        "wilson_95_mc_interval": [
+          0.050435979806259336,
+          0.08090107576107321
+        ],
+        "confirmed_wrong_observations": 143,
+        "noiseless_known_confirmation_seconds": 0.25
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.5,
+        "interval_seconds": 0.05,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.1062,
+        "false_label_encounters": 64,
+        "false_label_encounter_fraction": 0.064,
+        "wilson_95_mc_interval": [
+          0.050435979806259336,
+          0.08090107576107321
+        ],
+        "confirmed_wrong_observations": 143,
+        "noiseless_known_confirmation_seconds": 0.25
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.5,
+        "interval_seconds": 0.15,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.1062,
+        "false_label_encounters": 819,
+        "false_label_encounter_fraction": 0.819,
+        "wilson_95_mc_interval": [
+          0.7939299861359917,
+          0.8416284525658911
+        ],
+        "confirmed_wrong_observations": 3186,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.5,
+        "interval_seconds": 0.15,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.1062,
+        "false_label_encounters": 376,
+        "false_label_encounter_fraction": 0.376,
+        "wilson_95_mc_interval": [
+          0.3465060947278294,
+          0.4064429761215955
+        ],
+        "confirmed_wrong_observations": 942,
+        "noiseless_known_confirmation_seconds": 0.3
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.5,
+        "interval_seconds": 0.15,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.1062,
+        "false_label_encounters": 376,
+        "false_label_encounter_fraction": 0.376,
+        "wilson_95_mc_interval": [
+          0.3465060947278294,
+          0.4064429761215955
+        ],
+        "confirmed_wrong_observations": 942,
+        "noiseless_known_confirmation_seconds": 0.3
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.5,
+        "interval_seconds": 0.15,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.1062,
+        "false_label_encounters": 118,
+        "false_label_encounter_fraction": 0.118,
+        "wilson_95_mc_interval": [
+          0.09945124367194322,
+          0.13947250684805917
+        ],
+        "confirmed_wrong_observations": 266,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.5,
+        "interval_seconds": 0.3,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.1062,
+        "false_label_encounters": 819,
+        "false_label_encounter_fraction": 0.819,
+        "wilson_95_mc_interval": [
+          0.7939299861359917,
+          0.8416284525658911
+        ],
+        "confirmed_wrong_observations": 3186,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.5,
+        "interval_seconds": 0.3,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.1062,
+        "false_label_encounters": 376,
+        "false_label_encounter_fraction": 0.376,
+        "wilson_95_mc_interval": [
+          0.3465060947278294,
+          0.4064429761215955
+        ],
+        "confirmed_wrong_observations": 942,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.5,
+        "interval_seconds": 0.3,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.1062,
+        "false_label_encounters": 376,
+        "false_label_encounter_fraction": 0.376,
+        "wilson_95_mc_interval": [
+          0.3465060947278294,
+          0.4064429761215955
+        ],
+        "confirmed_wrong_observations": 942,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.5,
+        "interval_seconds": 0.3,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.1062,
+        "false_label_encounters": 118,
+        "false_label_encounter_fraction": 0.118,
+        "wilson_95_mc_interval": [
+          0.09945124367194322,
+          0.13947250684805917
+        ],
+        "confirmed_wrong_observations": 266,
+        "noiseless_known_confirmation_seconds": 1.2
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.9,
+        "interval_seconds": 0.05,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.09426666666666667,
+        "false_label_encounters": 323,
+        "false_label_encounter_fraction": 0.323,
+        "wilson_95_mc_interval": [
+          0.2947413876122796,
+          0.35261333448730275
+        ],
+        "confirmed_wrong_observations": 2828,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.9,
+        "interval_seconds": 0.05,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.09426666666666667,
+        "false_label_encounters": 254,
+        "false_label_encounter_fraction": 0.254,
+        "wilson_95_mc_interval": [
+          0.22799661573901372,
+          0.2818862183654905
+        ],
+        "confirmed_wrong_observations": 2150,
+        "noiseless_known_confirmation_seconds": 0.1
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.9,
+        "interval_seconds": 0.05,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.09426666666666667,
+        "false_label_encounters": 174,
+        "false_label_encounter_fraction": 0.174,
+        "wilson_95_mc_interval": [
+          0.1517619648232723,
+          0.19873317305505434
+        ],
+        "confirmed_wrong_observations": 1425,
+        "noiseless_known_confirmation_seconds": 0.25
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.9,
+        "interval_seconds": 0.05,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.09426666666666667,
+        "false_label_encounters": 174,
+        "false_label_encounter_fraction": 0.174,
+        "wilson_95_mc_interval": [
+          0.1517619648232723,
+          0.19873317305505434
+        ],
+        "confirmed_wrong_observations": 1425,
+        "noiseless_known_confirmation_seconds": 0.25
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.9,
+        "interval_seconds": 0.15,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.09426666666666667,
+        "false_label_encounters": 323,
+        "false_label_encounter_fraction": 0.323,
+        "wilson_95_mc_interval": [
+          0.2947413876122796,
+          0.35261333448730275
+        ],
+        "confirmed_wrong_observations": 2828,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.9,
+        "interval_seconds": 0.15,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.09426666666666667,
+        "false_label_encounters": 254,
+        "false_label_encounter_fraction": 0.254,
+        "wilson_95_mc_interval": [
+          0.22799661573901372,
+          0.2818862183654905
+        ],
+        "confirmed_wrong_observations": 2150,
+        "noiseless_known_confirmation_seconds": 0.3
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.9,
+        "interval_seconds": 0.15,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.09426666666666667,
+        "false_label_encounters": 254,
+        "false_label_encounter_fraction": 0.254,
+        "wilson_95_mc_interval": [
+          0.22799661573901372,
+          0.2818862183654905
+        ],
+        "confirmed_wrong_observations": 2150,
+        "noiseless_known_confirmation_seconds": 0.3
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.9,
+        "interval_seconds": 0.15,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.09426666666666667,
+        "false_label_encounters": 204,
+        "false_label_encounter_fraction": 0.204,
+        "wilson_95_mc_interval": [
+          0.18017859900704303,
+          0.23008692495610017
+        ],
+        "confirmed_wrong_observations": 1638,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.9,
+        "interval_seconds": 0.3,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.09426666666666667,
+        "false_label_encounters": 323,
+        "false_label_encounter_fraction": 0.323,
+        "wilson_95_mc_interval": [
+          0.2947413876122796,
+          0.35261333448730275
+        ],
+        "confirmed_wrong_observations": 2828,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.9,
+        "interval_seconds": 0.3,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.09426666666666667,
+        "false_label_encounters": 254,
+        "false_label_encounter_fraction": 0.254,
+        "wilson_95_mc_interval": [
+          0.22799661573901372,
+          0.2818862183654905
+        ],
+        "confirmed_wrong_observations": 2150,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.9,
+        "interval_seconds": 0.3,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.09426666666666667,
+        "false_label_encounters": 254,
+        "false_label_encounter_fraction": 0.254,
+        "wilson_95_mc_interval": [
+          0.22799661573901372,
+          0.2818862183654905
+        ],
+        "confirmed_wrong_observations": 2150,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.1,
+        "persistence": 0.9,
+        "interval_seconds": 0.3,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.09426666666666667,
+        "false_label_encounters": 204,
+        "false_label_encounter_fraction": 0.204,
+        "wilson_95_mc_interval": [
+          0.18017859900704303,
+          0.23008692495610017
+        ],
+        "confirmed_wrong_observations": 1638,
+        "noiseless_known_confirmation_seconds": 1.2
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.0,
+        "interval_seconds": 0.05,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.19803333333333334,
+        "false_label_encounters": 999,
+        "false_label_encounter_fraction": 0.999,
+        "wilson_95_mc_interval": [
+          0.9943572970398397,
+          0.9998234581709428
+        ],
+        "confirmed_wrong_observations": 5941,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.0,
+        "interval_seconds": 0.05,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.19803333333333334,
+        "false_label_encounters": 165,
+        "false_label_encounter_fraction": 0.165,
+        "wilson_95_mc_interval": [
+          0.1432843045100973,
+          0.1892797175427844
+        ],
+        "confirmed_wrong_observations": 221,
+        "noiseless_known_confirmation_seconds": 0.1
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.0,
+        "interval_seconds": 0.05,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.19803333333333334,
+        "false_label_encounters": 0,
+        "false_label_encounter_fraction": 0.0,
+        "wilson_95_mc_interval": [
+          0.0,
+          0.003826898586390522
+        ],
+        "confirmed_wrong_observations": 0,
+        "noiseless_known_confirmation_seconds": 0.25
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.0,
+        "interval_seconds": 0.05,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.19803333333333334,
+        "false_label_encounters": 0,
+        "false_label_encounter_fraction": 0.0,
+        "wilson_95_mc_interval": [
+          0.0,
+          0.003826898586390522
+        ],
+        "confirmed_wrong_observations": 0,
+        "noiseless_known_confirmation_seconds": 0.25
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.0,
+        "interval_seconds": 0.15,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.19803333333333334,
+        "false_label_encounters": 999,
+        "false_label_encounter_fraction": 0.999,
+        "wilson_95_mc_interval": [
+          0.9943572970398397,
+          0.9998234581709428
+        ],
+        "confirmed_wrong_observations": 5941,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.0,
+        "interval_seconds": 0.15,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.19803333333333334,
+        "false_label_encounters": 165,
+        "false_label_encounter_fraction": 0.165,
+        "wilson_95_mc_interval": [
+          0.1432843045100973,
+          0.1892797175427844
+        ],
+        "confirmed_wrong_observations": 221,
+        "noiseless_known_confirmation_seconds": 0.3
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.0,
+        "interval_seconds": 0.15,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.19803333333333334,
+        "false_label_encounters": 165,
+        "false_label_encounter_fraction": 0.165,
+        "wilson_95_mc_interval": [
+          0.1432843045100973,
+          0.1892797175427844
+        ],
+        "confirmed_wrong_observations": 221,
+        "noiseless_known_confirmation_seconds": 0.3
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.0,
+        "interval_seconds": 0.15,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.19803333333333334,
+        "false_label_encounters": 9,
+        "false_label_encounter_fraction": 0.009,
+        "wilson_95_mc_interval": [
+          0.004742006589011481,
+          0.017016007822824013
+        ],
+        "confirmed_wrong_observations": 9,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.0,
+        "interval_seconds": 0.3,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.19803333333333334,
+        "false_label_encounters": 999,
+        "false_label_encounter_fraction": 0.999,
+        "wilson_95_mc_interval": [
+          0.9943572970398397,
+          0.9998234581709428
+        ],
+        "confirmed_wrong_observations": 5941,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.0,
+        "interval_seconds": 0.3,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.19803333333333334,
+        "false_label_encounters": 165,
+        "false_label_encounter_fraction": 0.165,
+        "wilson_95_mc_interval": [
+          0.1432843045100973,
+          0.1892797175427844
+        ],
+        "confirmed_wrong_observations": 221,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.0,
+        "interval_seconds": 0.3,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.19803333333333334,
+        "false_label_encounters": 165,
+        "false_label_encounter_fraction": 0.165,
+        "wilson_95_mc_interval": [
+          0.1432843045100973,
+          0.1892797175427844
+        ],
+        "confirmed_wrong_observations": 221,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.0,
+        "interval_seconds": 0.3,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.19803333333333334,
+        "false_label_encounters": 9,
+        "false_label_encounter_fraction": 0.009,
+        "wilson_95_mc_interval": [
+          0.004742006589011481,
+          0.017016007822824013
+        ],
+        "confirmed_wrong_observations": 9,
+        "noiseless_known_confirmation_seconds": 1.2
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.5,
+        "interval_seconds": 0.05,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.2002,
+        "false_label_encounters": 972,
+        "false_label_encounter_fraction": 0.972,
+        "wilson_95_mc_interval": [
+          0.9598295551975795,
+          0.9805578525368679
+        ],
+        "confirmed_wrong_observations": 6006,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.5,
+        "interval_seconds": 0.05,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.2002,
+        "false_label_encounters": 638,
+        "false_label_encounter_fraction": 0.638,
+        "wilson_95_mc_interval": [
+          0.607737663737362,
+          0.6672061122527942
+        ],
+        "confirmed_wrong_observations": 2014,
+        "noiseless_known_confirmation_seconds": 0.1
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.5,
+        "interval_seconds": 0.05,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.2002,
+        "false_label_encounters": 157,
+        "false_label_encounter_fraction": 0.157,
+        "wilson_95_mc_interval": [
+          0.13576896097657717,
+          0.18085629145368676
+        ],
+        "confirmed_wrong_observations": 386,
+        "noiseless_known_confirmation_seconds": 0.25
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.5,
+        "interval_seconds": 0.05,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.2002,
+        "false_label_encounters": 157,
+        "false_label_encounter_fraction": 0.157,
+        "wilson_95_mc_interval": [
+          0.13576896097657717,
+          0.18085629145368676
+        ],
+        "confirmed_wrong_observations": 386,
+        "noiseless_known_confirmation_seconds": 0.25
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.5,
+        "interval_seconds": 0.15,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.2002,
+        "false_label_encounters": 972,
+        "false_label_encounter_fraction": 0.972,
+        "wilson_95_mc_interval": [
+          0.9598295551975795,
+          0.9805578525368679
+        ],
+        "confirmed_wrong_observations": 6006,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.5,
+        "interval_seconds": 0.15,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.2002,
+        "false_label_encounters": 638,
+        "false_label_encounter_fraction": 0.638,
+        "wilson_95_mc_interval": [
+          0.607737663737362,
+          0.6672061122527942
+        ],
+        "confirmed_wrong_observations": 2014,
+        "noiseless_known_confirmation_seconds": 0.3
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.5,
+        "interval_seconds": 0.15,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.2002,
+        "false_label_encounters": 638,
+        "false_label_encounter_fraction": 0.638,
+        "wilson_95_mc_interval": [
+          0.607737663737362,
+          0.6672061122527942
+        ],
+        "confirmed_wrong_observations": 2014,
+        "noiseless_known_confirmation_seconds": 0.3
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.5,
+        "interval_seconds": 0.15,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.2002,
+        "false_label_encounters": 260,
+        "false_label_encounter_fraction": 0.26,
+        "wilson_95_mc_interval": [
+          0.23376815457912015,
+          0.28806875674234744
+        ],
+        "confirmed_wrong_observations": 672,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.5,
+        "interval_seconds": 0.3,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.2002,
+        "false_label_encounters": 972,
+        "false_label_encounter_fraction": 0.972,
+        "wilson_95_mc_interval": [
+          0.9598295551975795,
+          0.9805578525368679
+        ],
+        "confirmed_wrong_observations": 6006,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.5,
+        "interval_seconds": 0.3,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.2002,
+        "false_label_encounters": 638,
+        "false_label_encounter_fraction": 0.638,
+        "wilson_95_mc_interval": [
+          0.607737663737362,
+          0.6672061122527942
+        ],
+        "confirmed_wrong_observations": 2014,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.5,
+        "interval_seconds": 0.3,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.2002,
+        "false_label_encounters": 638,
+        "false_label_encounter_fraction": 0.638,
+        "wilson_95_mc_interval": [
+          0.607737663737362,
+          0.6672061122527942
+        ],
+        "confirmed_wrong_observations": 2014,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.5,
+        "interval_seconds": 0.3,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.2002,
+        "false_label_encounters": 260,
+        "false_label_encounter_fraction": 0.26,
+        "wilson_95_mc_interval": [
+          0.23376815457912015,
+          0.28806875674234744
+        ],
+        "confirmed_wrong_observations": 672,
+        "noiseless_known_confirmation_seconds": 1.2
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.9,
+        "interval_seconds": 0.05,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.19853333333333334,
+        "false_label_encounters": 566,
+        "false_label_encounter_fraction": 0.566,
+        "wilson_95_mc_interval": [
+          0.5350860732775359,
+          0.5964087761090605
+        ],
+        "confirmed_wrong_observations": 5956,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.9,
+        "interval_seconds": 0.05,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.19853333333333334,
+        "false_label_encounters": 486,
+        "false_label_encounter_fraction": 0.486,
+        "wilson_95_mc_interval": [
+          0.45513469165651527,
+          0.5169724615039037
+        ],
+        "confirmed_wrong_observations": 4675,
+        "noiseless_known_confirmation_seconds": 0.1
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.9,
+        "interval_seconds": 0.05,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.19853333333333334,
+        "false_label_encounters": 362,
+        "false_label_encounter_fraction": 0.362,
+        "wilson_95_mc_interval": [
+          0.33279388774720586,
+          0.392262336262638
+        ],
+        "confirmed_wrong_observations": 3208,
+        "noiseless_known_confirmation_seconds": 0.25
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.9,
+        "interval_seconds": 0.05,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.19853333333333334,
+        "false_label_encounters": 362,
+        "false_label_encounter_fraction": 0.362,
+        "wilson_95_mc_interval": [
+          0.33279388774720586,
+          0.392262336262638
+        ],
+        "confirmed_wrong_observations": 3208,
+        "noiseless_known_confirmation_seconds": 0.25
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.9,
+        "interval_seconds": 0.15,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.19853333333333334,
+        "false_label_encounters": 566,
+        "false_label_encounter_fraction": 0.566,
+        "wilson_95_mc_interval": [
+          0.5350860732775359,
+          0.5964087761090605
+        ],
+        "confirmed_wrong_observations": 5956,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.9,
+        "interval_seconds": 0.15,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.19853333333333334,
+        "false_label_encounters": 486,
+        "false_label_encounter_fraction": 0.486,
+        "wilson_95_mc_interval": [
+          0.45513469165651527,
+          0.5169724615039037
+        ],
+        "confirmed_wrong_observations": 4675,
+        "noiseless_known_confirmation_seconds": 0.3
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.9,
+        "interval_seconds": 0.15,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.19853333333333334,
+        "false_label_encounters": 486,
+        "false_label_encounter_fraction": 0.486,
+        "wilson_95_mc_interval": [
+          0.45513469165651527,
+          0.5169724615039037
+        ],
+        "confirmed_wrong_observations": 4675,
+        "noiseless_known_confirmation_seconds": 0.3
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.9,
+        "interval_seconds": 0.15,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.19853333333333334,
+        "false_label_encounters": 401,
+        "false_label_encounter_fraction": 0.401,
+        "wilson_95_mc_interval": [
+          0.3710579007277139,
+          0.43169982519239153
+        ],
+        "confirmed_wrong_observations": 3638,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.9,
+        "interval_seconds": 0.3,
+        "policy": "instant",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.19853333333333334,
+        "false_label_encounters": 566,
+        "false_label_encounter_fraction": 0.566,
+        "wilson_95_mc_interval": [
+          0.5350860732775359,
+          0.5964087761090605
+        ],
+        "confirmed_wrong_observations": 5956,
+        "noiseless_known_confirmation_seconds": 0.0
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.9,
+        "interval_seconds": 0.3,
+        "policy": "three_no_dwell",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.19853333333333334,
+        "false_label_encounters": 486,
+        "false_label_encounter_fraction": 0.486,
+        "wilson_95_mc_interval": [
+          0.45513469165651527,
+          0.5169724615039037
+        ],
+        "confirmed_wrong_observations": 4675,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.9,
+        "interval_seconds": 0.3,
+        "policy": "three_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.19853333333333334,
+        "false_label_encounters": 486,
+        "false_label_encounter_fraction": 0.486,
+        "wilson_95_mc_interval": [
+          0.45513469165651527,
+          0.5169724615039037
+        ],
+        "confirmed_wrong_observations": 4675,
+        "noiseless_known_confirmation_seconds": 0.6
+      },
+      {
+        "error_probability": 0.2,
+        "persistence": 0.9,
+        "interval_seconds": 0.3,
+        "policy": "five_250ms",
+        "encounters": 1000,
+        "observations_per_encounter": 30,
+        "realized_error_fraction": 0.19853333333333334,
+        "false_label_encounters": 401,
+        "false_label_encounter_fraction": 0.401,
+        "wilson_95_mc_interval": [
+          0.3710579007277139,
+          0.43169982519239153
+        ],
+        "confirmed_wrong_observations": 3638,
+        "noiseless_known_confirmation_seconds": 1.2
+      }
+    ]
+  },
+  "source_sha256": {
+    "offline_policy_study.py": "d4e375578fa4e86947ae797686db348698db9baf4cb9c7c39bd102fc75afe836",
+    "recognition_policy.py": "4e02749c65fe15dccac6e060c0d2f6fd14f7fd81bf34724c729ce83ff8a46e50",
+    "phone_remote.py": "db475bd415b08d2c15a6317e67f17247ae3433d37a1670fa7f0881df2aff3ff1"
+  }
+}
