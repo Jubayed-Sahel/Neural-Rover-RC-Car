@@ -26,9 +26,20 @@ from photo_enrollment import PhotoReview, UploadedPhoto, review_photos, validate
 from rover_app import Monitor
 from rover_control import LOCAL_NETWORKS, RoverControl
 from rtsp_source import RTSPCamera, load_settings, save_settings
-from telegram_alerts import call_bot, load_alert_settings, send_text
+from telegram_alerts import MatchGate, call_bot, load_alert_settings, send_text
 
 ROOT = Path(__file__).resolve().parent
+
+
+def save_local_json(path, value):
+    pending = NamedTemporaryFile(dir=path.parent, encoding='utf-8', mode='w', delete=False)
+    pending_path = Path(pending.name)
+    try:
+        with pending:
+            json.dump(value, pending)
+        pending_path.replace(path)
+    finally:
+        pending_path.unlink(missing_ok=True)
 
 
 class Console:
@@ -47,6 +58,14 @@ class Console:
         self.remote = self.monitor = self.rover = None
         self.engine = None
         self.mode,self.preview,self.alerts_enabled = 'Balanced',False,False
+        self.alert_interval_path = self.root / 'telegram-alert-interval.local.json'
+        self.alert_gate = MatchGate()
+        try:
+            minutes = json.loads(self.alert_interval_path.read_text(encoding='utf-8'))
+            if type(minutes) is int and minutes >= 1:
+                self.alert_gate.set_cooldown(minutes * 60)
+        except (OSError, ValueError):
+            pass
         self.camera_wanted = False
         self.camera_message = 'Camera stopped'
         self.rover_path = self.root / 'rover-address.local.json'
@@ -106,7 +125,8 @@ class Console:
             watching = load_watch_names(self.watch_path) & set(gallery)
             telegram = load_alert_settings(self.telegram_path) if self.alerts_enabled else None
             self.camera_wanted = True
-            self.monitor = self.monitor_factory(settings,gallery,watching,telegram,self.preview,self.mode)
+            self.monitor = self.monitor_factory(settings,gallery,watching,telegram,self.preview,self.mode,
+                                                alert_gate=self.alert_gate)
             self.camera_message = 'Connecting to Tapo…'
             self.add_event('camera','Camera starting','Preview' if self.preview else 'Recognition · '+self.mode)
 
@@ -179,7 +199,8 @@ class Console:
                     'rover':{'address':self.rover_address,'connected':control['rover_connected'],
                              'status':self.rover.status if self.rover else 'Disconnected'},
                     'telegram':{'configured':bool(load_alert_settings(self.telegram_path)),
-                                'enabled':self.alerts_enabled,'pairing':pair},
+                                'enabled':self.alerts_enabled,'pairing':pair,
+                                'interval_minutes':self.alert_gate.cooldown // 60},
                     'phone':{'url':f'http://{address}:{self.remote.port}/' if address and self.remote else '',
                              'code':self.state.pin,'paired':bool(self.state.session and self.state.clock()<self.state.session_until)},
                     'task':dict(self.task) if self.task else None,
@@ -294,14 +315,7 @@ class Console:
             address = str(address)
             with self.lock:
                 if address != self.rover_address:
-                    with NamedTemporaryFile(dir=self.root, encoding='utf-8', mode='w',
-                                            delete=False) as pending:
-                        pending_path = Path(pending.name)
-                        json.dump(address, pending)
-                    try:
-                        pending_path.replace(self.rover_path)
-                    finally:
-                        pending_path.unlink(missing_ok=True)
+                    save_local_json(self.rover_path, address)
                 self.state.attach_rover(None)
                 if self.rover: self.rover.close();self.rover=None
                 self.rover = self.rover_factory(address)
@@ -366,6 +380,14 @@ class Console:
             watch = load_watch_names(self.watch_path);watch.discard(person);save_watch_names(watch,self.watch_path)
             self.restart_if_running();self.add_event('people','Profile removed',person)
             return {'removed':True}
+        if name == 'telegram/interval':
+            minutes = body.get('minutes')
+            if type(minutes) is not int or minutes < 1:
+                raise ValueError('Enter a whole number of minutes, at least 1.')
+            with self.lock:
+                save_local_json(self.alert_interval_path, minutes)
+                self.alert_gate.set_cooldown(minutes * 60)
+            return {'interval_minutes':minutes}
         if name == 'telegram/enable':
             enabled = body.get('enabled') is True
             if enabled and not load_alert_settings(self.telegram_path): raise ValueError('Pair a private Telegram chat first.')
@@ -381,7 +403,7 @@ class Console:
                 bot = self.bot_call(token,'getMe',{})
                 self.pending_pair = {'token':token,'username':bot['username'],'code':'rover-'+secrets.token_hex(5)}
                 return {'username':bot['username'],'code':self.pending_pair['code']}
-            return self.submit('Telegram pairing',begin)
+            return self.submit('Telegram token validation',begin)
         if name == 'telegram/complete':
             if not self.pending_pair: raise ValueError('Validate the bot token first.')
             pending = dict(self.pending_pair)

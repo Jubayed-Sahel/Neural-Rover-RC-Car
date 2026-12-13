@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from queue import Empty, Full, Queue
 import re
-from threading import Event, Thread
+from threading import Event, Lock, Thread
 from urllib.request import Request, urlopen
 
 SETTINGS = Path(__file__).resolve().parent / 'telegram.local.json'
@@ -47,6 +47,7 @@ def load_alert_settings(path=None):
 
 class MatchGate:
     def __init__(self, cooldown=60):
+        self.lock = Lock()
         self.cooldown = cooldown
         self.streaks = {}
         self.last_sent = {}
@@ -56,15 +57,20 @@ class MatchGate:
         self.streaks.clear()
         self.previous = None
 
+    def set_cooldown(self, seconds):
+        with self.lock:
+            self.cooldown = seconds
+
     def observe(self, identities, now, enqueue):
-        if self.previous is not None and now - self.previous > 1.5:
-            self.reset()
-        self.previous = now
-        self.streaks = {name: self.streaks.get(name, 0) + 1 for name in set(identities)}
-        for name, frames in self.streaks.items():
-            if frames >= 3 and now - self.last_sent.get(name, float('-inf')) >= self.cooldown:
-                if enqueue(name):
-                    self.last_sent[name] = now
+        with self.lock:
+            if self.previous is not None and now - self.previous > 1.5:
+                self.reset()
+            self.previous = now
+            self.streaks = {name: self.streaks.get(name, 0) + 1 for name in set(identities)}
+            for name, frames in self.streaks.items():
+                if frames >= 3 and now - self.last_sent.get(name, float('-inf')) >= self.cooldown:
+                    if enqueue(name):
+                        self.last_sent[name] = now
 
 
 class TelegramAlerts:

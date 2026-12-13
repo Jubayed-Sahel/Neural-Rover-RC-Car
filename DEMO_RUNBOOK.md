@@ -33,8 +33,9 @@ Recheck the addresses after restarting the hotspot or reconnecting a device. On 
 
 1. Turn on **Phone 1 mobile data** while keeping CAR on.
 2. Temporarily unplug laptop Ethernet when safe to do so. This verifies that delivery uses CAR mobile data. Unplugging can interrupt remote support.
-3. In **Telegram alerts**, pair the intended private chat if needed. Click **Send a test notification**, then confirm the message arrives in Telegram on Phone 2.
+3. In **Telegram alerts**, validate the bot token if the chat still needs pairing. Click **Copy code**, paste and send it in the private chat with your bot, then click **Confirm pairing** in the dashboard. Look for the green **Telegram connected** confirmation. Click **Send a test notification** and confirm the message arrives on Phone 2.
 4. If recognition-triggered alerts are part of the demo, mark a consenting enrolled profile for alerts, enable them, and verify a separate recognition-triggered message.
+5. To change the time between possible-match alerts for the same person, use **Devices & network → Telegram alert interval**. The default is one minute. The first confirmed match can alert immediately.
 
 ## Handoff status as of 23 November 2026
 

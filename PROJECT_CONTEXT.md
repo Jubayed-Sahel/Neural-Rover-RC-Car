@@ -19,7 +19,7 @@ Last updated **2026-12-13**. The active integration branch is `codex/web-rover-w
 
 | Area | Last verified | Open work |
 | --- | --- | --- |
-| Laptop software | On 2026-12-13, all 64 automated tests passed. The dashboard homepage, JavaScript, CSS, and state API served successfully on loopback. Dependency checks passed. The cached models initialized, and the setup check found one local profile and valid Tapo settings. | Re-run the automated suite and relevant readiness checks after changes. |
+| Laptop software | On 2026-12-13, all 65 automated tests passed before the dashboard and Telegram changes were committed. Earlier checks that day verified the loopback dashboard, dependencies, cached models, one local profile, and valid Tapo settings. | Re-run the automated suite and relevant readiness checks after changes. |
 | Tapo preview | Previously verified on CAR with `stream1` at 1920 × 1080 and Phone 1 mobile data off. | Repeat a live preview and recognition check on CAR. On 2026-12-13 the laptop was on `No_Internet`. |
 | Physical rover | Dashboard driving previously worked on CAR with the existing firmware. The recent link-loss check passed in automated tests. | Rehearse hold, release, STOP, Escape, and link loss with the wheels raised. Check optional phone pairing on CAR. |
 | Telegram | The 2026-12-13 setup check did not find a paired private chat. Automated alerts use test doubles. | Pair the private chat and verify a real message on Phone 2. Test with Ethernet disconnected if demonstrating Phone 1 mobile-data delivery. |
@@ -36,6 +36,12 @@ node --check laptop-test/web_console.js
 
 | Date | Change or check | Result and follow-up |
 | --- | --- | --- |
+| 2026-12-13 | Prepared the light dashboard and Telegram updates for GitHub. | All 65 automated tests and the JavaScript syntax check passed. Local credential, profile, and interval files remain ignored. |
+| 2026-12-13 | Revised the dashboard after design feedback. The current layout uses light surfaces, blue actions, one row of status summaries, and an unobstructed camera view. | All 65 tests passed. Control IDs, accessible labels, and contrast for key controls were checked. Live browser rendering was not verified. |
+| 2026-12-13 | Redesigned the browser dashboard with a dark theme, a camera viewfinder, clearer status lights, and a more prominent drive and stop layout. | Verified navigation and label wiring, checked contrast for key controls, and passed all 65 tests on rerun. Live browser rendering was not verified. |
+| 2026-12-13 | Added a locally saved **Telegram alert interval** under **Devices & network**. It defaults to one minute between possible-match alerts for each person and updates an active recognition session. | All 65 automated tests passed. Tests covered persistence, live changes, per-person timing, and the dashboard save flow with simulated inputs. Live message receipt remains unverified. |
+| 2026-12-13 | Added a persistent **Telegram connected** banner, inline pairing progress and retry feedback, and an explicit test-message result. | Simulated dashboard states covered waiting, retry, confirmation after refresh, and test feedback. All 64 automated tests passed, including the mocked Telegram workflow. Live message receipt remains unverified. |
+| 2026-12-13 | Added **Copy code** to the dashboard's Telegram pairing step and updated the demo runbook. | A simulated clipboard check covered copy success, manual selection when the clipboard is unavailable, and resetting the UI when the code changes. All 64 automated tests passed. Live Telegram delivery still needs verification. |
 | 2026-12-13 | Added this context file and the root [maintenance instruction](AGENTS.md). | Consolidated the existing runbook, software architecture, research status, and next hardware checks. |
 | 2026-12-13 | Pulled `98c0e9a` and checked the updated checkout. | 64 tests, readiness checks, and dashboard smoke check passed. The offline experiment matched the committed results. Live hardware was unverified and paper rebuild was blocked by the missing LaTeX class. |
 | 2026-11-23 | Updated the dashboard for the demo and documented the CAR setup. | Saved the ESP32 address across restarts, added link-loss detection and clearer connection controls, and added address lookup help. Tapo preview and dashboard driving worked during the session. |

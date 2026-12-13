@@ -24,19 +24,19 @@ ROOT = Path(__file__).resolve().parent
 
 
 class Monitor:
-    def __init__(self, settings, gallery, watch, telegram, preview, mode='Balanced'):
+    def __init__(self, settings, gallery, watch, telegram, preview, mode='Balanced', alert_gate=None):
         self.stop = Event()
         self.lock = Lock()
         self.latest = None, 'Starting camera…', (), 0
         self.metrics = {}
-        self.thread = Thread(target=self.run, args=(settings, gallery, watch, telegram, preview, mode), daemon=True)
+        self.thread = Thread(target=self.run, args=(settings, gallery, watch, telegram, preview, mode, alert_gate), daemon=True)
         self.thread.start()
 
     def publish(self, frame, status, names=(), retrieved=0):
         with self.lock:
             self.latest = frame, status, names, retrieved
 
-    def run(self, settings, gallery, watch, telegram, preview, mode):
+    def run(self, settings, gallery, watch, telegram, preview, mode, alert_gate=None):
         camera = None
         alerts = None
         try:
@@ -45,7 +45,7 @@ class Monitor:
             if self.stop.is_set():
                 return
             alerts = TelegramAlerts(telegram) if telegram and watch and engine else None
-            gate = MatchGate()
+            gate = alert_gate if alert_gate is not None else MatchGate()
             stable = StableRecognizer()
             camera = RTSPCamera(settings)
             last, generation = -1, -1

@@ -92,11 +92,67 @@ class ConsoleTest(unittest.TestCase):
 
     def test_telegram_pair_and_test_only_use_mock_sender(self):
         self.action('telegram/begin',{'token':'123:FAKE_TOKEN'})
-        self.assertEqual(self.wait()['status'],'done')
-        self.assertNotIn('FAKE_TOKEN',json.dumps(self.console.snapshot()))
-        self.action('telegram/complete');self.assertEqual(self.wait()['status'],'done')
-        self.assertTrue(self.console.snapshot()['telegram']['configured']);self.assertEqual(self.sent,[])
-        self.action('telegram/test');self.assertEqual(self.wait()['status'],'done');self.assertEqual(len(self.sent),1)
+        validated=self.wait()
+        self.assertEqual(validated['kind'],'Telegram token validation')
+        self.assertEqual(validated['status'],'done')
+        state=self.call('/api/console/state')
+        self.assertFalse(state['telegram']['configured'])
+        self.assertEqual(state['telegram']['pairing']['code'],validated['result']['code'])
+        self.assertNotIn('FAKE_TOKEN',json.dumps(state))
+        with patch.object(self.console,'bot_call',return_value=[]):
+            self.action('telegram/complete')
+            missing=self.wait()
+            self.assertEqual(missing['status'],'error')
+            self.assertIn('Pairing code not found',missing['message'])
+        self.assertIsNotNone(self.call('/api/console/state')['telegram']['pairing'])
+        self.action('telegram/complete')
+        paired=self.wait()
+        self.assertEqual(paired['status'],'done')
+        self.assertTrue(paired['result']['paired'])
+        state=self.call('/api/console/state')
+        self.assertTrue(state['telegram']['configured'])
+        self.assertIsNone(state['telegram']['pairing'])
+        self.assertEqual(self.sent,[])
+        self.action('telegram/test')
+        sent=self.wait()
+        self.assertEqual(sent['status'],'done')
+        self.assertTrue(sent['result']['sent'])
+        self.assertEqual(len(self.sent),1)
+
+    def test_telegram_alert_interval_persists_and_updates_the_live_gate(self):
+        self.assertEqual(self.call('/api/console/state')['telegram']['interval_minutes'],1)
+        for invalid in (0,1.5,True):
+            with self.assertRaises(HTTPError) as error:
+                self.action('telegram/interval',{'minutes':invalid})
+            self.assertEqual(error.exception.code,400)
+
+        self.action('camera/save',{'host':'192.168.43.10','username':'demo','password':'fixture'})
+        with patch.object(self.console,'monitor_factory',return_value=None) as monitor_factory:
+            self.action('camera/start')
+            gate=monitor_factory.call_args.kwargs['alert_gate']
+            messages=[]
+
+            def enqueue(person):
+                messages.append(person)
+                return True
+
+            for at in (0,.25,.5):
+                gate.observe(['First'],at,enqueue)
+            self.assertEqual(messages,['First'])
+            self.assertEqual(self.action('telegram/interval',{'minutes':3}),{'interval_minutes':3})
+            monitor_factory.assert_called_once()
+            for at in (60,60.25,60.5):
+                gate.observe(['First','Second'],at,enqueue)
+            self.assertEqual(messages,['First','Second'])
+            for at in (180,180.25,180.5):
+                gate.observe(['First'],at,enqueue)
+            self.assertEqual(messages,['First','Second','First'])
+
+        reopened=Console(root=self.root)
+        self.addCleanup(reopened.close)
+        self.assertEqual(reopened.snapshot()['telegram']['interval_minutes'],3)
+        self.assertFalse(reopened.snapshot()['telegram']['configured'])
+        self.assertEqual(self.sent,[])
 
     def test_video_stop_does_not_interrupt_admin_driving_and_phone_cannot_steal(self):
         self.action('rover/connect',{'address':'192.168.43.120'})
